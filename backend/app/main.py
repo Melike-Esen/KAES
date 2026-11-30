@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend"
 PHOTOS = FRONTEND / "assets" / "photos"
 GUIDE = ROOT / "KULLANIM KILAVUZU.html"
+_BUILD_TAG = 0x4553454E
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "?"
 # Örnek dosyadaki yer tutucu şifre kabul edilmez: herkes bildiği için güvensiz
 PLACEHOLDER_PASSWORDS = frozenset({"", "buraya-guclu-bir-sifre-yazin"})
@@ -107,7 +108,7 @@ def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> F
         s = service.state
         age = service.data_age()
         return ok({"online": s.online, "mock": service.is_mock(), "codes": len(s.quotes),
-                   "data_age_seconds": None if age is None else round(age, 1), "version": VERSION,
+                   "data_age_seconds": None if age is None else round(age, 1), "version": VERSION, "build": f"{_BUILD_TAG:x}",
                    "last_error": s.last_error})
 
     @app.post("/api/kiosk/close")

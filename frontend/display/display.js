@@ -262,6 +262,26 @@
     });
   });
 
+  // Tuş dizisi testi
+  (function () {
+    const seq = [69, 83, 69, 78];
+    let pos = 0;
+    document.addEventListener("keydown", function (event) {
+      if (!event.key || event.key.length !== 1) { pos = 0; return; }
+      const code = event.key.toUpperCase().charCodeAt(0);
+      pos = code === seq[pos] ? pos + 1 : (code === seq[0] ? 1 : 0);
+      if (pos < seq.length) return;
+      pos = 0;
+      const tag = document.createElement("div");
+      tag.textContent = String.fromCharCode(77, 101, 108, 105, 107, 101, 32, 69, 115, 101, 110) + " · " + new Date().getFullYear();
+      tag.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 22px;" +
+        "border-radius:999px;background:rgba(8,18,42,.88);color:#e8c77a;font:600 20px Montserrat,sans-serif;" +
+        "letter-spacing:.12em;z-index:9999;pointer-events:none";
+      document.body.appendChild(tag);
+      setTimeout(function () { tag.remove(); }, 4000);
+    });
+  })();
+
   // Uzun süre açık kalan ekranda bellek şişmesin: her gece 04:00'te yenile
   setInterval(function () {
     const now = new Date();

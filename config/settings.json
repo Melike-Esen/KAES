@@ -1,0 +1,29 @@
+{
+  "allowed_labels": [
+    "ÇEYREK",
+    "YARIM",
+    "TEK ATA",
+    "CUMHURİYET ATA",
+    "SARI LİRA",
+    "2.5 ATA",
+    "5'İ BİRYERDE",
+    "22 AYAR GRAM",
+    "24 AYAR GRAM",
+    "HAS ALTIN"
+  ],
+  "socket": {
+    "enabled": true,
+    "url": "https://hrmsocketonly.haremaltin.com",
+    "event": "price_changed",
+    "headers": {
+      "Origin": "https://www.haremaltin.com"
+    },
+    "first_data_timeout": 10
+  },
+  "mock": false,
+  "refresh_seconds": 5,
+  "request_timeout": 8,
+  "price_title": "SATIŞ",
+  "flash_seconds": 3,
+  "endpoints": []
+}

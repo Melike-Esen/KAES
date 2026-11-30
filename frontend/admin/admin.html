@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiyat Yönetimi · Kamil Esen Kuyumculuk</title>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/admin-static/admin.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <img src="/assets/monogram-gold.png" alt="">
+      <div>
+        <strong>Kamil Esen</strong>
+        <span>Fiyat Yönetimi</span>
+      </div>
+    </div>
+    <div class="appbar-right">
+      <span id="status-badge" class="status-pill"><i></i><b>Bağlanıyor…</b></span>
+      <a class="btn btn-ghost" href="/kilavuz" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.5-5-2-8-1v14c3-1 6-.5 8 1M12 6c2-1.5 5-2 8-1v14c-3-1-6-.5-8 1"/></svg>
+        Kılavuz
+      </a>
+      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M12 16v4"/></svg>
+        Ekranı aç
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="stats" aria-label="Özet">
+      <div class="stat">
+        <span class="stat-label">Veri kaynağı</span>
+        <b id="stat-source">—</b>
+        <small id="stat-source-sub">Haremaltın canlı yayın</small>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Ekranda gösterilen</span>
+        <b id="stat-visible">—</b>
+        <small>ürün</small>
+      </div>
+      <div class="stat">
+        <span class="stat-label">TV'deki fiyatların saati</span>
+        <b id="stat-time">—</b>
+        <small id="stat-time-sub">—</small>
+      </div>
+      <div class="stat stat-shop">
+        <span class="stat-label">Dükkân</span>
+        <b id="stat-shop">—</b>
+        <small id="stat-shop-sub">—</small>
+      </div>
+    </section>
+
+    <section class="card settings-card" id="update-card">
+      <div class="card-head">
+        <div>
+          <h1>Güncelleme ve değişim eşiği</h1>
+          <p>Fiyatlar seçilen sıklıkla çekilir. TV'deki fiyatlar, has altın gram fiyatı eşik kadar değişince güncellenir.</p>
+        </div>
+        <button id="fetch-now" type="button" class="btn btn-primary" title="Saati ve eşiği beklemeden fiyatları çeker ve TV'yi günceller">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+          Şimdi güncelle
+        </button>
+      </div>
+      <div class="settings-grid">
+        <div class="setting">
+          <span class="setting-label">Güncelleme sıklığı</span>
+          <div class="chips" id="interval-chips"></div>
+          <small>Fiyatlar bu aralıkla çekilir. Bağlantı hatasında 30 sn arayla 3 kez tekrar denenir.</small>
+        </div>
+        <div class="setting">
+          <span class="setting-label">Değişim eşiği (has altın, gram)</span>
+          <div class="chips" id="threshold-chips"></div>
+          <small>Has altın gram fiyatı TV'deki değerden bu kadar uzaklaşınca bütün fiyatlar güncellenir. Elle fiyatlı ürünler etkilenmez.</small>
+        </div>
+        <div class="has-box">
+          <div><span>Canlı gram has</span><b id="has-live">—</b></div>
+          <div><span>TV'deki referans</span><b id="has-ref">—</b></div>
+          <div><span>Fark</span><b id="has-diff">—</b></div>
+          <p id="has-note">—</p>
+        </div>
+      </div>
+      <div class="fetch-info" id="fetch-info">—</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h1>Ürünler ve kâr ayarları</h1>
+          <p>Kaydettiğiniz anda TV ekranı güncellenir. <kbd>Ctrl</kbd>+<kbd>S</kbd> ile de kaydedebilirsiniz.</p>
+        </div>
+        <form id="bulk-form" class="bulk" autocomplete="off">
+          <span class="bulk-title">Tümüne uygula</span>
+          <label class="field">
+            <span>Kâr</span>
+            <span class="affix"><input id="bulk-percent" type="number" step="0.1" placeholder="—"><em>%</em></span>
+          </label>
+          <label class="field">
+            <span>Yuvarlama</span>
+            <span class="affix"><input id="bulk-round" type="number" step="1" min="0" placeholder="—"><em>₺</em></span>
+          </label>
+          <button type="submit" class="btn">Uygula</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-order">Sıra</th>
+              <th>Ekrandaki ad</th>
+              <th>İkon</th>
+              <th>Kaynak fiyat</th>
+              <th title="Doluysa Ham = Gram has × Milyem">Milyem</th>
+              <th>Kâr</th>
+              <th>Sabit ekle</th>
+              <th>Yuvarlama</th>
+              <th>Elle fiyat</th>
+              <th class="num">Ham</th>
+              <th class="num">Ekranda</th>
+              <th class="center">Göster</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <datalist id="label-suggestions"></datalist>
+      </div>
+
+      <div class="card-foot">
+        <button id="add-btn" type="button" class="btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Ürün ekle
+        </button>
+        <details class="help">
+          <summary>Fiyat nasıl hesaplanır?</summary>
+          <div>
+            <code>Ekranda = yuvarla( Ham × (1 + Kâr% / 100) + Sabit ekle )</code>
+            <code>Milyem doluysa:  Ham = Gram has × Milyem</code>
+            <ul>
+              <li><b>Milyem</b>: Boşsa Haremaltın'ın o ürün için verdiği fiyat kullanılır. Doluysa fiyat <b>gram has × milyem</b> ile hesaplanır (Haremaltın'ın kendi milyemi yerine sizinki). Örn. <b>1,64</b> yazılırsa gram has 6.000 ₺ iken Ham = 9.840 ₺. Satış/Alış seçimi has fiyatının hangisinin kullanılacağını belirler. Boş bırakınca eski hesaba döner.</li>
+              <li><b>Kâr %</b>: %2 kâr için <b>2</b>, indirim için eksi değer.</li>
+              <li><b>Yuvarlama</b>: En yakın katına yuvarlar. <b>50</b> yazılırsa 10.187 → 10.200. <b>1</b> tam liraya yuvarlar.</li>
+              <li><b>Elle fiyat</b>: Doluysa otomatik hesap yerine bu fiyat gösterilir. Boş bırakınca otomatiğe döner.</li>
+              <li><b>Göster</b> kapalıysa ürün listede kalır ama TV'de görünmez.</li>
+              <li><b>Yeni ürün</b>: "Ürün ekle"ye basın, adını yazın (öneriler çıkar), kaynak kodunu ve ikonunu seçip Kaydet'e basın. Ekranda en fazla 16 ürün olabilir; satırlar ürün sayısına göre kendiliğinden küçülür.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card settings-card" id="hours-card">
+      <div class="card-head">
+        <div>
+          <h1>Çalışma saatleri</h1>
+          <p>Kapalı saatlerde fiyat çekilmez; açılış saati gelince hemen çekilir. Saat dilimi: İstanbul.
+            Kapanış açılıştan önceyse çalışma gece yarısını geçer; <b>00:00 – 00:00</b> = 24 saat açık.</p>
+        </div>
+      </div>
+      <div class="hours-layout">
+        <table class="hours-table">
+          <thead><tr><th>Gün</th><th class="center">Açık</th><th>Açılış</th><th>Kapanış</th><th></th></tr></thead>
+          <tbody id="hours-body"></tbody>
+        </table>
+        <fieldset class="closed-mode">
+          <legend class="setting-label">Kapalıyken TV'de</legend>
+          <label class="radio"><input type="radio" name="closed-display" value="prices">
+            <span><b>Son fiyatlar kalsın</b><small>Ekran olduğu gibi kalır, sağ altta "KAPALI" yazar.</small></span></label>
+          <label class="radio"><input type="radio" name="closed-display" value="prices_banner">
+            <span><b>Son fiyatlar + "Kapalıyız" yazısı</b><small>Fiyatların üstünde "Kapalıyız – Açılış: Yarın 09:30".</small></span></label>
+          <label class="radio"><input type="radio" name="closed-display" value="logo">
+            <span><b>Sadece logo</b><small>Fiyat tablosu gizlenir; logo ve açılış saati görünür.</small></span></label>
+        </fieldset>
+      </div>
+      <div class="special-head">
+        <h2>Özel günler</h2>
+        <p>Bayram, yılbaşı gibi günler. Bu tarihlerde haftalık saatlerin yerine geçer.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="special-table">
+          <thead>
+            <tr><th>Başlangıç</th><th>Bitiş <small>(aralıksa)</small></th><th class="center">Her yıl</th><th>Açıklama</th>
+              <th>Durum</th><th>Açılış</th><th>Kapanış</th><th></th></tr>
+          </thead>
+          <tbody id="special-body"></tbody>
+        </table>
+        <p class="empty-note" id="special-empty">Henüz özel gün yok.</p>
+      </div>
+      <div class="card-foot">
+        <button id="special-add" type="button" class="btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Özel gün ekle
+        </button>
+      </div>
+    </section>
+
+    <section class="card settings-card" id="history-card">
+      <div class="card-head">
+        <div>
+          <h1>Fiyat geçmişi (günlük ortalama)</h1>
+          <p>Her ürünün o gün müşteriye gösterilen <b>net</b> fiyatının (kâr ve yuvarlama dahil) ortalaması.
+            Fiyatlar çalışma saatlerinde alındığı için ortalama mesai saatlerini kapsar. Kayıtlar 2 yıl saklanır.</p>
+        </div>
+        <a id="history-export" class="btn" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Excel'e aktar
+        </a>
+      </div>
+      <div class="history-tools">
+        <div class="chips" id="history-ranges"></div>
+        <label class="history-toggle"><input type="checkbox" id="history-detailed"> Gün içi en düşük / en yüksek fiyatı da göster</label>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table" id="history-table">
+          <thead id="history-head"></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p class="empty-note" id="history-empty" hidden>Henüz kayıt yok. Program her fiyat alışında kaydeder; ilk kayıt birkaç dakika içinde burada görünür.</p>
+      </div>
+      <p class="history-hint">Bir fiyatın üzerine fareyle gelince o günün en düşük, en yüksek, açılış ve kapanış fiyatı görünür.</p>
+    </section>
+  </main>
+
+  <footer class="savebar" id="savebar">
+    <span id="message" class="message" role="status">Tüm değişiklikler kayıtlı</span>
+    <div class="savebar-actions">
+      <button id="reload-btn" type="button" class="btn btn-ghost">Değişiklikleri geri al</button>
+      <button id="save-btn" type="button" class="btn btn-primary">Kaydet</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="/admin-static/admin.js"></script>
+  <script src="/admin-static/admin-settings.js"></script>
+  <script src="/admin-static/admin-history.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+Sürüm 1.5.0
+ - Milyem: Fiyat Yönetimi'nde her ürüne "Milyem" kutusu eklendi. Doldurulursa fiyat
+   Haremaltın'ın milyemi yerine sizin milyeminizle hesaplanır: gram has × milyem (ör. 1,64).
+   Kâr, sabit ekleme ve yuvarlama bunun üzerine uygulanır. Boş bırakılırsa eskisi gibi çalışır.
+   Milyem sadece yönetim panelinde görünür; TV'de yalnızca hesaplanan fiyat çıkar.
+ - Kılavuzda Milyem anlatımı ve örnekleri eklendi.
+
+Sürüm 1.4.0
+ - Fiyat geçmişi: Fiyat Yönetimi sayfasının altında her gün için her ürünün müşteriye gösterilen
+   net fiyatının (kâr ve yuvarlama dahil) günlük ortalaması. Son 7 / 30 / 90 gün seçilebilir.
+ - Fareyle üzerine gelince günün en düşük, en yüksek, açılış ve kapanış fiyatı görünür.
+ - "Excel'e aktar" ile seçili günler Excel dosyası olarak indirilir.
+ - Kayıtlar 2 yıl saklanır; güncellemelerde silinmez. Kılavuza "Fiyat geçmişi" bölümü eklendi.
+
+Sürüm 1.3.1
+ - Yeni, ayrıntılı ve resimli kullanım kılavuzu (menü 8, panelde "Kılavuz" düğmesi; ayrıca yazdırılabilir PDF).
+ - Kapalıyken "Son fiyatlar kalsın" seçiliyse "GÜNCEL SATIŞ FİYATLARI" başlığı artık görünür kalıyor.
+
+Sürüm 1.3.0
+ - Çalışma saatleri: her gün için açılış/kapanış, Pazar gibi kapalı günler.
+ - Özel günler: bayram, yılbaşı gibi tarihlerde kapalı ya da özel saat (her yıl tekrarlanabilir).
+ - Kapalıyken fiyat çekilmez; TV'de son fiyatlar, "Kapalıyız – Açılış: Yarın 09:30" yazısı veya sadece logo seçilebilir.
+   Açılış saati gelince fiyatlar hemen çekilir.
+ - Değişim eşiği (has altın gram fiyatına göre ±5/±10/±20 ₺ veya özel): küçük oynamalarda TV sabit kalır.
+ - Güncelleme sıklığı: 3, 5, 10 dakika veya özel (varsayılan 5 dk). "Şimdi güncelle" her zaman çalışır.
+ - Bağlantı hatasında 30 saniye arayla 3 kez tekrar denenir.
+ - TV'nin altında son güncelleme saati ve kaynak yazar.
+
+Sürüm 1.2.0
+ - Programı artık kendiniz güncelleyebilirsiniz: size gönderilen güncelleme dosyasını indirin,
+   masaüstündeki "Kuyumcu Güncelle" kısayoluna çift tıklayın. ZIP'i açmanıza gerek yok.
+ - Menüye "G - Güncelleme yükle" eklendi.
+ - TV fiyat güncelleme sıklığına 2, 3, 4 ve 5 saat seçenekleri eklendi
+   (aralıklar her gün gece yarısından başlar: 5 saat → 10:00, 15:00, 20:00).
+ - Kısayola iki kez tıklanınca sunucunun kapanıp açılması sorunu giderildi.
+
+Sürüm 1.1.0
+ - TV fiyat güncelleme sıklığı (Anlık, 1/5/10/15/30 dakika, saatte bir) ve "Şimdi güncelle" düğmesi.

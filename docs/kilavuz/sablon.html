@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kullanım Kılavuzu · Kamil Esen Kuyumculuk Fiyat Ekranı</title>
+<style>
+  :root {
+    --navy: #14203a; --navy-2: #1f3052; --gold: #c9973a; --gold-soft: #f7eed8;
+    --text: #1b2537; --muted: #5d6879; --bg: #f3f5f8; --card: #fff; --line: #e2e6ed;
+    --ok: #1f8a4c; --warn: #b7791f; --bad: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Segoe UI", Arial, sans-serif; }
+  header.top { background: linear-gradient(120deg, var(--navy-2), var(--navy)); color: #fff; padding: 30px 20px 36px; border-bottom: 3px solid var(--gold); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 72px; height: 72px; }
+  .brand h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+  .brand p { margin: 4px 0 0; color: #f5dc9a; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; margin: -20px 0 24px; box-shadow: 0 8px 24px rgba(20,32,58,.08); position: relative; }
+  nav.toc b { display: block; margin-bottom: 6px; font-size: 18px; }
+  nav.toc ol { margin: 0; padding-left: 24px; columns: 2; column-gap: 36px; }
+  nav.toc li { margin: 2px 0; }
+  nav.toc a { color: var(--navy); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin-bottom: 22px; }
+  h2 { margin: 0 0 14px; font-size: 25px; color: var(--navy); display: flex; align-items: center; gap: 12px; }
+  h2 .no { display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0 6px; border-radius: 19px; background: var(--gold); color: #fff; font-size: 18px; flex: 0 0 auto; }
+  h3 { margin: 24px 0 8px; font-size: 19px; color: var(--navy); border-bottom: 2px solid var(--gold-soft); padding-bottom: 4px; }
+  h4 { margin: 16px 0 6px; font-size: 17px; }
+  p { margin: 8px 0; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 12px 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 10px 0 10px 50px; border-bottom: 1px dashed var(--line); }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 9px; width: 34px; height: 34px; border-radius: 9px; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  ol.legend { list-style: none; padding: 0; margin: 10px 0; counter-reset: l; }
+  ol.legend > li { counter-increment: l; position: relative; padding: 6px 0 6px 44px; }
+  ol.legend > li::before { content: counter(l); position: absolute; left: 0; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .key { display: inline-block; padding: 0 9px; border: 1px solid #c8ced8; border-bottom-width: 3px; border-radius: 6px; background: #fff; font-weight: 700; font-size: 15px; line-height: 1.6; }
+  .btn { display: inline-block; padding: 0 10px; border-radius: 7px; background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; line-height: 1.7; white-space: nowrap; }
+  .file { font-weight: 700; color: var(--navy); background: var(--gold-soft); padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+  .ui { font-weight: 700; }
+  .note, .tip, .danger, .short { border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
+  .note { background: #eef3fb; border-left: 5px solid #4a78c2; }
+  .tip { background: #eaf6ef; border-left: 5px solid var(--ok); }
+  .danger { background: #fdecea; border-left: 5px solid var(--bad); }
+  .short { background: var(--gold-soft); border-left: 5px solid var(--gold); }
+  .short::before { content: "KISACA  "; font-weight: 800; color: #8a6420; letter-spacing: 1px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f6f7f9; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  tr.hl td { background: #eaf6ef; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  figure { margin: 16px 0; text-align: center; }
+  figure img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(20,32,58,.12); }
+  figure.tall img { max-height: 760px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: start; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .pill.ok { background: #e4f4ea; color: var(--ok); }
+  .pill.bad { background: #fdecea; color: var(--bad); }
+  .pill.gold { background: #fff4d6; color: #8a6420; border: 1px solid #e6b64f; }
+  .pill.navy { background: var(--navy); color: #fff; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
+  .flow .box { flex: 1 1 180px; background: #f6f7f9; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .flow .box b { display: block; color: var(--navy); }
+  .flow .box small { color: var(--muted); }
+  .flow .arrow { align-self: center; font-size: 28px; color: var(--gold); font-weight: 800; }
+  .qa dt { font-weight: 700; color: var(--navy); margin-top: 14px; }
+  .qa dd { margin: 4px 0 0 0; }
+  .card-print { border: 3px solid var(--navy); border-radius: 14px; padding: 18px 20px; }
+  .card-print h4 { margin: 0 0 4px; color: var(--navy); }
+  .card-print .cell { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 10px 0 40px; }
+  @media (max-width: 760px) { nav.toc ol { columns: 1; } .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    header.top, .pill, .btn, h2 .no, ol.steps > li::before, ol.legend > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    section { break-inside: auto; box-shadow: none; border: 0; padding: 0 0 10px; }
+    section.page { break-before: page; }
+    figure, table, .note, .tip, .danger, .short, .card-print { break-inside: avoid; }
+    nav.toc { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap brand">
+    <img src="data:image/png;base64,{{ICON}}" alt="">
+    <div>
+      <h1>Canlı Fiyat Ekranı · Ayrıntılı Kullanım Kılavuzu</h1>
+      <p>Kamil Esen Kuyumculuk · sürüm {{VERSION}}</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc">
+    <b>İçindekiler</b>
+    <ol>
+      <li><a href="#hakkinda">Bu kılavuz hakkında</a></li>
+      <li><a href="#nasil">Program ne yapar, nasıl çalışır?</a></li>
+      <li><a href="#kisayollar">Masaüstündeki kısayollar</a></li>
+      <li><a href="#gunluk">Her gün kullanım</a></li>
+      <li><a href="#tv">TV ekranını tanıyalım</a></li>
+      <li><a href="#giris">Yönetim paneline giriş</a></li>
+      <li><a href="#panel">Yönetim panelini tanıyalım</a></li>
+      <li><a href="#siklik">Güncelleme sıklığı ve “Şimdi güncelle”</a></li>
+      <li><a href="#esik">Değişim eşiği</a></li>
+      <li><a href="#urunler">Ürünler, kâr ve yuvarlama</a></li>
+      <li><a href="#saatler">Çalışma saatleri ve tatiller</a></li>
+      <li><a href="#gecmis">Fiyat geçmişi ve Excel</a></li>
+      <li><a href="#menu">Menü: BURADAN BAŞLA</a></li>
+      <li><a href="#guncelleme">Programı güncelleme</a></li>
+      <li><a href="#kurulum">Yeni bilgisayara kurulum ve TV bilgisayarı</a></li>
+      <li><a href="#sorun">Sorun giderme</a></li>
+      <li><a href="#sss">Sık sorulan sorular</a></li>
+      <li><a href="#guvenlik">Güvenlik ve dikkat edilecekler</a></li>
+      <li><a href="#destek">Teknik destek için bilgiler</a></li>
+      <li><a href="#kart">Hızlı başvuru kartı (yazdırın)</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section id="hakkinda">
+    <h2><span class="no">1</span> Bu kılavuz hakkında</h2>
+    <p>Bu kılavuz, bilgisayar bilgisi gerektirmeden fiyat ekranını <b>her gün kullanmanız</b> ve <b>ayarlarını kendiniz değiştirmeniz</b> için hazırlandı. Baştan sona okumanız gerekmez: ihtiyacınız olan bölüme <b>İçindekiler</b>'den gidin.</p>
+    <h3>Kılavuzdaki işaretler</h3>
+    <table>
+      <tr><th style="width:32%">Gördüğünüz</th><th>Anlamı</th></tr>
+      <tr><td><span class="btn">Kaydet</span></td><td>Ekrandaki bir <b>düğme</b>. Üzerine fareyle bir kez tıklayın.</td></tr>
+      <tr><td><span class="key">ESC</span> <span class="key">Enter</span></td><td>Klavyedeki <b>tuş</b>. Bir kez basın.</td></tr>
+      <tr><td><span class="file">Kuyumcu Ekran</span></td><td>Masaüstündeki bir <b>kısayol</b> veya klasördeki bir <b>dosya</b>. Üzerine <b>çift tıklayın</b> (hızlıca iki kez).</td></tr>
+      <tr><td><span class="ui">Kalın yazı</span></td><td>Ekranda aynen bu şekilde yazan bir başlık veya kutu adı.</td></tr>
+    </table>
+    <div class="short">Bölümlerin başındaki sarı kutular o bölümün özetidir. Acelen varsa sadece bunları okuyun.</div>
+    <div class="tip"><b>İpucu</b> kutuları işinizi kolaylaştırır.</div>
+    <div class="note"><b>Bilgi</b> kutuları bir şeyin neden öyle çalıştığını anlatır.</div>
+    <div class="danger"><b>Dikkat</b> kutuları yanlış yapılırsa sorun çıkarabilecek şeyleri anlatır.</div>
+    <p>Bu kılavuzu yazdırmak için tarayıcıda <span class="key">Ctrl</span>+<span class="key">P</span> tuşlarına basın. En sondaki <a href="#kart">Hızlı başvuru kartı</a>'nı ayrıca yazdırıp kasanın yanına koyabilirsiniz.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="nasil">
+    <h2><span class="no">2</span> Program ne yapar, nasıl çalışır?</h2>
+    <div class="short">Program altın fiyatlarını internetten (Haremaltın) alır, sizin kârınızı ekler ve TV'de gösterir. Siz sadece kâr, saat gibi ayarları yaparsınız; fiyat girmezsiniz.</div>
+    <div class="flow">
+      <div class="box"><b>1. Haremaltın</b><small>İnternetteki canlı altın fiyatları</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>2. Bu bilgisayardaki program</b><small>Çalışma saatini kontrol eder, kârınızı ekler, yuvarlar</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>3. TV ekranı</b><small>Müşterinin gördüğü fiyat listesi</small></div>
+    </div>
+    <div class="flow">
+      <div class="box"><b>Fiyat Yönetimi (şifreli)</b><small>Sizin ayar sayfanız: kâr, yuvarlama, ürünler, çalışma saatleri, güncelleme sıklığı, eşik</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><b>Program</b><small>Kaydettiğiniz ayarları hemen uygular; yeniden başlatma gerekmez</small></div>
+    </div>
+    <h3>Bilmeniz gereken 6 temel kural</h3>
+    <ol class="legend">
+      <li><b>İnternet gerekir.</b> Fiyatlar internetten gelir. İnternet kesilirse TV'de son gelen fiyatlar kalır ve bir uyarı çıkar.</li>
+      <li><b>Fiyatlar her 5 dakikada bir alınır</b> (ayarlanabilir: 3, 5, 10 dakika veya istediğiniz süre).</li>
+      <li><b>Dükkân kapalıyken fiyat alınmaz.</b> Açılış saati gelince program fiyatları kendiliğinden hemen alır.</li>
+      <li><b>Küçük oynamalarda TV sabit kalır</b> (değişim eşiği açıksa). Has altın fiyatı belirlediğiniz kadar değişince bütün fiyatlar birlikte güncellenir.</li>
+      <li><b>Kâr ve yuvarlama otomatik uygulanır.</b> Her ürün için kâr yüzdesi, sabit ekleme ve yuvarlama ayrı ayarlanır.</li>
+      <li><b>Ayarlarınız güvende.</b> Program güncellense de şifreniz, kârlarınız, ürünleriniz ve saatleriniz silinmez.</li>
+    </ol>
+    <h3>Küçük sözlük</h3>
+    <table>
+      <tr><th style="width:28%">Kelime</th><th>Bu kılavuzda anlamı</th></tr>
+      <tr><td><b>Fiyat ekranı / TV ekranı</b></td><td>Müşterilerin gördüğü, TV'de tam ekran açılan fiyat listesi.</td></tr>
+      <tr><td><b>Fiyat Yönetimi / panel</b></td><td>Sadece sizin şifreyle girdiğiniz ayar sayfası.</td></tr>
+      <tr><td><b>Kaynak</b></td><td>Fiyatların alındığı yer: Haremaltın.</td></tr>
+      <tr><td><b>Çekim</b></td><td>Programın internetten fiyatları bir kez alması.</td></tr>
+      <tr><td><b>Ham fiyat</b></td><td>Haremaltın'dan gelen, kâr eklenmemiş fiyat.</td></tr>
+      <tr><td><b>Has altın (gram)</b></td><td>Saf altının gram fiyatı. Değişim eşiği bu fiyata göre çalışır.</td></tr>
+      <tr><td><b>Referans</b></td><td>TV'deki fiyatlar hesaplanırken kullanılan has altın fiyatı.</td></tr>
+      <tr><td><b>Eşik</b></td><td>TV'deki fiyatların değişmesi için has altının en az ne kadar oynaması gerektiği.</td></tr>
+      <tr><td><b>Yuvarlama</b></td><td>Fiyatın 5, 10, 50 gibi bir sayının en yakın katına getirilmesi.</td></tr>
+      <tr><td><b>Sunucu</b></td><td>Arka planda çalışan program kısmı. Görev çubuğunda <b>“Kuyumcu Ekran Sunucu”</b> adlı küçük pencere.</td></tr>
+    </table>
+  </section>
+
+  <!-- 3 -->
+  <section id="kisayollar">
+    <h2><span class="no">3</span> Masaüstündeki kısayollar</h2>
+    <div class="short">Her şey masaüstündeki 4 altın simgeden yapılır. En çok kullanacağınız: 1 (ekranı açar) ve 2 (ayarlar).</div>
+    <figure><img src="{{IMG:kisayollar}}" alt="Masaüstü kısayolları"><figcaption>Kurulumdan sonra masaüstünde bu 4 simge bulunur.</figcaption></figure>
+    <table>
+      <tr><th style="width:8%">No</th><th style="width:24%">Kısayol</th><th>Ne yapar? Ne zaman kullanılır?</th></tr>
+      <tr><td>1</td><td><span class="file">Kuyumcu Ekran</span></td><td>TV'de fiyat ekranını tam ekran açar. Program kapalıysa önce onu başlatır (5–10 saniye). <b>Her sabah</b> ya da ekran kapandığında kullanın.</td></tr>
+      <tr><td>2</td><td><span class="file">Fiyat Yönetimi</span></td><td>Ayar sayfasını normal bir tarayıcı penceresinde açar; şifre sorar. Kâr, yuvarlama, ürünler, saatler, eşik buradan değişir.</td></tr>
+      <tr><td>3</td><td><span class="file">Kuyumcu Menü</span></td><td>Diğer bütün işlemler: şifre değiştirme, kontrol, kapatma, kurulum… (bkz. <a href="#menu">bölüm 13</a>).</td></tr>
+      <tr><td>4</td><td><span class="file">Kuyumcu Güncelle</span></td><td>Size gönderilen güncelleme dosyasını kurar (bkz. <a href="#guncelleme">bölüm 14</a>).</td></tr>
+    </table>
+    <div class="tip">Kısayollar silinirse: program klasöründeki <span class="file">BURADAN BAŞLA</span> → <span class="key">5</span> ile geri gelir.</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="gunluk">
+    <h2><span class="no">4</span> Her gün kullanım</h2>
+    <div class="short">TV bilgisayarı ayarlıysa hiçbir şey yapmanız gerekmez: bilgisayar açılınca ekran açılır, saatler gelince fiyatlar kendiliğinden güncellenir.</div>
+    <h3>Sabah dükkânı açarken</h3>
+    <ol class="steps">
+      <li>TV'yi ve TV'ye bağlı bilgisayarı açın.</li>
+      <li>Fiyat ekranı kendiliğinden açılmazsa masaüstündeki <span class="file">Kuyumcu Ekran</span>'a çift tıklayın. 5–10 saniye bekleyin.</li>
+      <li>Ekranın sağ altında yeşil <span class="pill ok">● CANLI</span> yazdığını kontrol edin. Açılış saatinden önce <span class="pill gold">● KAPALI</span> yazması normaldir; açılış saatinde kendiliğinden CANLI olur.</li>
+    </ol>
+    <h3>Gün içinde</h3>
+    <p>Bir şey yapmanız gerekmez. Fiyatlar seçtiğiniz aralıkla (normalde 5 dakika) güncellenir. Fiyat değişince satır kısa bir süre yeşil (arttı) veya kırmızı (düştü) yanıp söner.</p>
+    <div class="tip">Piyasa çok hızlı hareket ediyorsa ve beklemek istemiyorsanız: <span class="file">Fiyat Yönetimi</span> → <span class="btn">Şimdi güncelle</span>.</div>
+    <h3>Akşam dükkânı kapatırken</h3>
+    <p>Çalışma saatlerini ayarladıysanız bir şey yapmanız gerekmez: kapanış saatinde ekran “kapalı” görünümüne geçer, fiyat alınmaz. TV'yi kapatabilirsiniz.</p>
+    <h3>Fiyat ekranını kapatmak / tekrar açmak</h3>
+    <table>
+      <tr><th style="width:40%">İstediğiniz</th><th>Ne yapın</th></tr>
+      <tr><td>Fiyat ekranından çıkmak (masaüstüne dönmek)</td><td>Klavyede <span class="key">ESC</span>. Olmazsa <span class="key">Alt</span>+<span class="key">F4</span>.</td></tr>
+      <tr><td>Tekrar açmak</td><td><span class="file">Kuyumcu Ekran</span>'a çift tıklayın.</td></tr>
+      <tr><td>Programı tamamen kapatmak</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">9</span>.</td></tr>
+      <tr><td>Bilgisayarı kapatmak</td><td>Normal şekilde kapatın (Başlat → Güç → Kapat). Program bir şey kaybetmez.</td></tr>
+    </table>
+    <div class="note">Görev çubuğunda <b>“Kuyumcu Ekran Sunucu”</b> adlı küçük bir pencere görürsünüz. Bu programın kendisidir, <b>kapatmayın</b>. Yanlışlıkla kapanırsa <span class="file">Kuyumcu Ekran</span>'a tıklamanız yeterli. Program beklenmedik şekilde kapanırsa birkaç saniyede kendini yeniden açar.</div>
+  </section>
+
+  <!-- 5 -->
+  <section id="tv" class="page">
+    <h2><span class="no">5</span> TV ekranını tanıyalım</h2>
+    <div class="short">Sağ alttaki yazı her şeyi söyler: CANLI = normal, KAPALI = çalışma saati dışı (normal), BAĞLANTI YOK = internet/kaynak sorunu.</div>
+    <div class="grid2">
+      <figure class="tall"><img src="{{IMG:tv_numarali}}" alt="TV ekranı"><figcaption>TV ekranı (numaralar açıklamadadır)</figcaption></figure>
+      <div>
+        <ol class="legend">
+          <li><b>Logo ve dükkân adı.</b></li>
+          <li><b>Dönen altın sikke.</b> Süs amaçlıdır; sürekli yavaşça döner.</li>
+          <li><b>Başlık</b> “GÜNCEL SATIŞ FİYATLARI”. Dükkân kapalıyken yerine “Kapalıyız” yazısı gelebilir.</li>
+          <li><b>Ürün resmi.</b> Panelden değiştirilebilir.</li>
+          <li><b>Ürün adı.</b> Panelden değiştirilebilir.</li>
+          <li><b>Fiyat (₺).</b> Haremaltın fiyatı + sizin kârınız, yuvarlanmış.</li>
+          <li><b>Tarih ve saat</b> (anlık saat).</li>
+          <li><b>“Güncelleme 21:18 · Haremaltın”</b>: TV'deki fiyatların hangi saatte alındığı ve kaynağı.</li>
+          <li><b>Durum:</b> CANLI / KAPALI / BAĞLANTI YOK (aşağıdaki tablo).</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Renkler ve hareketler</h3>
+    <table>
+      <tr><th style="width:36%">Gördüğünüz</th><th>Anlamı</th></tr>
+      <tr><td>Satır <b style="color:var(--ok)">yeşil</b> yanıp söner, fiyatın yanında <b style="color:var(--ok)">▲</b></td><td>O ürünün fiyatı <b>arttı</b>. Yaklaşık 2–3 saniye sürer.</td></tr>
+      <tr><td>Satır <b style="color:var(--bad)">kırmızı</b> yanıp söner, fiyatın yanında <b style="color:var(--bad)">▼</b></td><td>O ürünün fiyatı <b>düştü</b>.</td></tr>
+      <tr><td>Fiyat yerine <b>—</b></td><td>Kaynakta o ürünün fiyatı şu an yok (ör. işlem görmüyor). Panelden “Kaynak fiyat” seçimini kontrol edin.</td></tr>
+      <tr><td>Fiyatlar <b>soluk</b> görünür</td><td>Bağlantı uzun süredir yok; fiyatlar güncel olmayabilir (aşağıya bakın).</td></tr>
+      <tr><td>Satırların üzerinden geçen parlak ışık</td><td>Süs efekti, her 10 saniyede bir. Bir anlamı yoktur.</td></tr>
+    </table>
+    <h3>Sağ alttaki durum yazısı</h3>
+    <table>
+      <tr><th style="width:30%">Yazı</th><th>Anlamı</th><th style="width:28%">Ne yapmalı?</th></tr>
+      <tr><td><span class="pill ok">● CANLI</span></td><td>Her şey normal; fiyatlar düzenli alınıyor.</td><td>Hiçbir şey.</td></tr>
+      <tr><td><span class="pill gold">● KAPALI</span></td><td>Çalışma saati dışı; bilerek fiyat alınmıyor.</td><td>Hiçbir şey. Açılışta kendiliğinden CANLI olur.</td></tr>
+      <tr><td><span class="pill bad">● BAĞLANTI YOK</span></td><td>Son fiyat alma denemesi başarısız oldu (internet veya kaynak sorunu). Program 30 saniye arayla 3 kez tekrar dener.</td><td>Birkaç dakika bekleyin; düzelmezse <a href="#sorun">Sorun giderme</a>.</td></tr>
+    </table>
+    <h3>Dükkân kapalıyken TV'de ne görünür?</h3>
+    <p>Panelden seçtiğiniz ayara göre üç görünümden biri (bkz. <a href="#saatler">bölüm 11</a>):</p>
+    <div class="grid3">
+      <figure><img src="{{IMG:ekran_kapali_prices}}" alt=""><figcaption><b>Son fiyatlar kalsın</b><br>Sadece sağ altta KAPALI yazar.</figcaption></figure>
+      <figure><img src="{{IMG:ekran_kapali_yazi}}" alt=""><figcaption><b>Son fiyatlar + “Kapalıyız”</b><br>Başlığın yerinde açılış saati yazar.</figcaption></figure>
+      <figure><img src="{{IMG:ekran_kapali_logo}}" alt=""><figcaption><b>Sadece logo</b><br>Fiyatlar gizlenir, logo ve açılış saati görünür.</figcaption></figure>
+    </div>
+    <p>Açılış saati şöyle yazılır: <b>“Bugün 09:30”</b> (aynı gün), <b>“Yarın 09:30”</b>, bir hafta içindeyse gün adı (<b>“Pazartesi 09:30”</b>), daha ileriyse tarih (<b>“2 Nisan 09:30”</b>).</p>
+    <h3>İnternet / bağlantı kesilirse</h3>
+    <div class="grid2">
+      <figure><img src="{{IMG:ekran_kesinti}}" alt="Bağlantı kesintisi" style="max-width:300px"><figcaption>Kesinti 20 saniyeden uzun sürünce çıkan uyarı</figcaption></figure>
+      <div>
+        <ol class="steps">
+          <li>Sağ alttaki yazı kırmızı <span class="pill bad">● BAĞLANTI YOK</span> olur.</li>
+          <li>Kesinti 20 saniyeden uzun sürerse başlığın yerinde sarı bir uyarı çıkar: <span class="pill gold">! Canlı fiyat alınamıyor · Fiyatlar 21:18 itibarıyladır</span></li>
+          <li>Fiyatlar <b>silinmez</b>; son alınan fiyatlar hafif soluk olarak durur. Böylece müşteriye eski fiyat “canlı” gibi gösterilmez.</li>
+          <li>Bağlantı gelince uyarı kendiliğinden kaybolur. Sizin bir şey yapmanız gerekmez.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="giris">
+    <h2><span class="no">6</span> Yönetim paneline giriş</h2>
+    <div class="short">Fiyat Yönetimi'ne çift tıklayın → kullanıcı adına herhangi bir şey, şifreye yönetim şifrenizi yazın.</div>
+    <ol class="steps">
+      <li>Masaüstündeki <span class="file">Fiyat Yönetimi</span>'ne çift tıklayın. (Program kapalıysa önce o açılır; birkaç saniye sürebilir.)</li>
+      <li>Tarayıcı açılır ve küçük bir pencerede <b>Kullanıcı adı</b> ve <b>Şifre</b> sorar.</li>
+      <li><b>Kullanıcı adı</b>: herhangi bir şey yazabilirsiniz (ör. <code>admin</code>). Önemli değildir.</li>
+      <li><b>Şifre</b>: kurulumda belirlenen yönetim şifresi. Büyük/küçük harfe dikkat edin.</li>
+      <li><span class="btn">Oturum aç</span> (veya <span class="key">Enter</span>). Panel açılır.</li>
+    </ol>
+    <table>
+      <tr><th style="width:40%">Karşılaşabileceğiniz durum</th><th>Ne yapmalı?</th></tr>
+      <tr><td>Şifre penceresi tekrar tekrar geliyor</td><td>Şifre yanlış. <span class="key">Caps Lock</span> açık mı bakın; tekrar yazın.</td></tr>
+      <tr><td>“Yönetim şifresi belirlenmemiş” yazıyor</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">4</span> ile bir şifre belirleyin, sonra tekrar deneyin.</td></tr>
+      <tr><td>Şifreyi unuttum</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">4</span>. Eski şifreyi bilmeniz gerekmez; yeni şifre belirlersiniz.</td></tr>
+      <tr><td>“Bu siteye ulaşılamıyor” yazıyor</td><td>Program kapalı. <span class="file">Kuyumcu Ekran</span>'a çift tıklayın, 10 saniye bekleyip tekrar deneyin.</td></tr>
+    </table>
+    <div class="note">Panel bir web sayfası gibi görünür ama <b>sadece bu bilgisayarda</b> çalışır; internete açık değildir.</div>
+  </section>
+
+  <!-- 7 -->
+  <section id="panel" class="page">
+    <h2><span class="no">7</span> Yönetim panelini tanıyalım</h2>
+    <div class="short">Sayfanın üstü bilgi ve güncelleme ayarları, ortası ürün/kâr tablosu, altı çalışma saatleri. Ne değiştirirseniz değiştirin, en altta <b>Kaydet</b>'e basın.</div>
+    <figure><img src="{{IMG:panel_ust_numarali}}" alt="Panelin üst kısmı"><figcaption>Panelin üst kısmı</figcaption></figure>
+    <ol class="legend">
+      <li><b>Bağlantı rozeti</b>: <span class="pill ok">Canlı · bağlı</span> normal; <span class="pill bad">Bağlantı yok</span> son fiyat alma başarısız.</li>
+      <li><span class="btn">Kılavuz</span>: bu kılavuzu açar.</li>
+      <li><span class="btn">Ekranı aç</span>: TV ekranının aynısını yeni sekmede gösterir (kontrol için).</li>
+      <li><b>Veri kaynağı</b>: Bağlı / Bağlantı yok. Hata varsa altında nedeni yazar.</li>
+      <li><b>Ekranda gösterilen</b>: TV'de görünen ürün sayısı / toplam ürün sayısı.</li>
+      <li><b>TV'deki fiyatların saati</b>: TV'deki fiyatlar hangi saatte alınan fiyatlarla hesaplandı.</li>
+      <li><b>Dükkân</b>: Şu an <b>Açık</b> mı <b>Kapalı</b> mı; altında kapanış veya açılış saati.</li>
+      <li><span class="btn">Şimdi güncelle</span>: beklemeden fiyat alır ve TV'yi günceller (<a href="#siklik">bölüm 8</a>).</li>
+      <li><b>Güncelleme sıklığı</b>: kaç dakikada bir fiyat alınacağı (<a href="#siklik">bölüm 8</a>).</li>
+      <li><b>Değişim eşiği</b>: TV'nin ne zaman güncelleneceği (<a href="#esik">bölüm 9</a>).</li>
+      <li><b>Has altın kutusu</b>: canlı gram has fiyatı, TV'deki referans ve aradaki fark.</li>
+      <li><b>Son çekim / Sonraki çekim</b> saatleri; varsa hata ve tekrar deneme bilgisi.</li>
+    </ol>
+    <h3>Kaydetme (çok önemli)</h3>
+    <figure><img src="{{IMG:panel_kaydet}}" alt="Kaydet çubuğu"><figcaption>Sayfanın en altındaki kaydet çubuğu</figcaption></figure>
+    <ol class="steps">
+      <li>Panelde bir şey değiştirdiğinizde en alttaki çubuk <b>sarı</b> olur ve <b>“Kaydedilmemiş değişiklikler var”</b> yazar.</li>
+      <li>Değişiklikler <b>Kaydet'e basılana kadar TV'ye yansımaz.</b></li>
+      <li><span class="btn">Kaydet</span>'e basın (veya <span class="key">Ctrl</span>+<span class="key">S</span>). Sağ altta yeşil <b>“Kaydedildi. TV ekranı güncellendi.”</b> çıkar; çubuk tekrar <b>“Tüm değişiklikler kayıtlı”</b> olur.</li>
+      <li>Vazgeçtiyseniz <span class="btn">Değişiklikleri geri al</span>: son kaydedilmiş hâle döner.</li>
+    </ol>
+    <div class="note">Kaydet tek düğmedir: ürünler, kâr, güncelleme sıklığı, eşik ve çalışma saatlerindeki <b>bütün</b> değişiklikleri birlikte kaydeder. Kaydetmeden sayfayı kapatmaya çalışırsanız tarayıcı sizi uyarır.</div>
+    <div class="danger">Kırmızı kenarlı bir kutu varsa içindeki değer hatalıdır (ör. boş ad, geçersiz sayı). Düzeltmeden kaydedilemez; hatanın hangi satırda olduğu sağ altta yazar.</div>
+  </section>
+
+  <!-- 8 -->
+  <section id="siklik">
+    <h2><span class="no">8</span> Güncelleme sıklığı ve “Şimdi güncelle”</h2>
+    <div class="short">Önerilen: 5 dk. Acil durumda “Şimdi güncelle”. Hata olursa program 30 sn arayla 3 kez kendisi dener.</div>
+    <h3>Ne işe yarar?</h3>
+    <p>Programın Haremaltın'dan kaç dakikada bir fiyat alacağını belirler. Fiyat alınınca TV, <a href="#esik">değişim eşiği</a> kuralına göre güncellenir.</p>
+    <table>
+      <tr><th style="width:22%">Seçenek</th><th>Ne zaman seçilir?</th></tr>
+      <tr><td><b>3 dk</b></td><td>Fiyatlar sık değişiyor ve TV'nin hep güncel olmasını istiyorsanız.</td></tr>
+      <tr class="hl"><td><b>5 dk</b> (önerilen)</td><td>Çoğu dükkân için en dengeli seçim. Program ilk kurulduğunda bu seçilidir.</td></tr>
+      <tr><td><b>10 dk</b></td><td>Fiyatların daha seyrek değişmesini istiyorsanız.</td></tr>
+      <tr><td><b>Özel</b></td><td>Başka bir süre (ör. 15, 30, 60 dakika). Kutuya dakikayı yazıp <span class="key">Enter</span>'a basın.</td></tr>
+    </table>
+    <h3>Nasıl değiştirilir?</h3>
+    <ol class="steps">
+      <li><span class="file">Fiyat Yönetimi</span>'ni açın.</li>
+      <li><b>Güncelleme ve değişim eşiği</b> kartında, <b>Güncelleme sıklığı</b> altında istediğiniz düğmeye tıklayın (seçili olan lacivert olur). Özel süre için <b>Özel</b> kutusuna dakika yazın.</li>
+      <li>En alttaki <span class="btn">Kaydet</span>'e basın.</li>
+    </ol>
+    <h3>Bağlantı hatasında ne olur?</h3>
+    <p>Bir fiyat alma denemesi başarısız olursa program sıradaki zamanı beklemez: <b>30 saniye sonra</b> tekrar dener, en fazla <b>3 kez</b>. Yine olmazsa normal aralığa döner ve bir sonraki zamanı bekler. Panelde “Tekrar deneme 1/3” gibi yazar.</p>
+    <h3>“Şimdi güncelle” düğmesi</h3>
+    <ul>
+      <li>Beklemeden <b>hemen</b> fiyat alır ve TV'yi günceller.</li>
+      <li><b>Eşiği dikkate almaz</b>: fark küçük olsa bile TV yeni fiyatlarla güncellenir.</li>
+      <li><b>Dükkân kapalıyken de çalışır</b> (ör. bayramda fiyatları bir kez tazelemek için).</li>
+      <li>Bastıktan sonra güncelleme sayacı baştan başlar.</li>
+      <li>Kaydet'e basmanız gerekmez; bu bir ayar değil, tek seferlik bir işlemdir.</li>
+    </ul>
+    <div class="tip">Kartın altındaki satır: <b>“Son çekim: bugün 14:35 · Sonraki çekim: 14:40”</b>. Program düzgün çalışıyorsa bu saatler ilerler.</div>
+  </section>
+
+  <!-- 9 -->
+  <section id="esik">
+    <h2><span class="no">9</span> Değişim eşiği</h2>
+    <div class="short">Eşik ±10 ₺ ise: has altın gram fiyatı TV'deki değerden 10 ₺ uzaklaşmadıkça TV'deki fiyatlar değişmez. Küçük oynamalar birikince bütün fiyatlar birlikte güncellenir.</div>
+    <h3>Neden var?</h3>
+    <p>Altın fiyatı gün içinde birkaç lira aşağı yukarı oynar. Her küçük oynamada TV'deki fiyatların değişmesi müşteriyi rahatsız edebilir. Eşik, <b>sadece anlamlı bir değişim olduğunda</b> fiyatların güncellenmesini sağlar.</p>
+    <h3>Nasıl çalışır? (örnek)</h3>
+    <p>Eşik <b>±10 ₺</b>. TV'deki fiyatlar has altın <b>6.000 ₺</b> iken hesaplanmış (referans = 6.000).</p>
+    <table>
+      <tr><th>Saat</th><th class="num">Yeni has fiyatı</th><th class="num">TV'deki referans</th><th class="num">Fark</th><th>TV'de ne olur?</th></tr>
+      <tr><td>09:35</td><td class="num">6.004</td><td class="num">6.000</td><td class="num">+4</td><td>Değişmez (4 &lt; 10)</td></tr>
+      <tr><td>09:40</td><td class="num">6.008</td><td class="num">6.000</td><td class="num">+8</td><td>Değişmez (8 &lt; 10)</td></tr>
+      <tr class="hl"><td>09:45</td><td class="num">6.011</td><td class="num">6.000</td><td class="num">+11</td><td><b>Bütün fiyatlar güncellenir</b>, yeni referans 6.011</td></tr>
+      <tr><td>09:50</td><td class="num">6.006</td><td class="num">6.011</td><td class="num">−5</td><td>Değişmez</td></tr>
+      <tr class="hl"><td>09:55</td><td class="num">5.999</td><td class="num">6.011</td><td class="num">−12</td><td><b>Bütün fiyatlar güncellenir</b>, yeni referans 5.999</td></tr>
+    </table>
+    <div class="note">Karşılaştırma bir önceki fiyatla <b>değil</b>, TV'de şu an kullanılan fiyatla yapılır. Bu yüzden küçük artışlar <b>birikir</b> ve eşiği geçince güncelleme olur. Fark eşiğe <b>eşit</b> olduğunda da güncellenir.</div>
+    <h3>Seçenekler</h3>
+    <table>
+      <tr><th style="width:22%">Seçenek</th><th>Anlamı</th></tr>
+      <tr><td><b>Kapalı</b></td><td>Eşik yok: her fiyat alımında TV güncellenir.</td></tr>
+      <tr><td><b>±5 ₺</b></td><td>Has altın 5 ₺ oynayınca güncellenir (sık güncelleme).</td></tr>
+      <tr class="hl"><td><b>±10 ₺</b></td><td>Dengeli seçim.</td></tr>
+      <tr><td><b>±20 ₺</b></td><td>Sadece büyük değişimlerde güncellenir.</td></tr>
+      <tr><td><b>Özel</b></td><td>Kutuya istediğiniz tutarı (₺) yazıp <span class="key">Enter</span>.</td></tr>
+    </table>
+    <h3>Nasıl değiştirilir?</h3>
+    <ol class="steps">
+      <li><span class="file">Fiyat Yönetimi</span> → <b>Güncelleme ve değişim eşiği</b> kartı → <b>Değişim eşiği</b> altında istediğiniz düğme.</li>
+      <li><span class="btn">Kaydet</span>. Yeni eşik eldeki son fiyatla hemen değerlendirilir.</li>
+    </ol>
+    <h3>Has altın kutusunu okumak</h3>
+    <p><b>Canlı gram has</b>: son alınan has altın gram fiyatı. <b>TV'deki referans</b>: TV'deki fiyatların hesaplandığı has fiyatı. <b>Fark</b>: ikisi arasındaki fark (yeşil = arttı, kırmızı = düştü). Altında eşiğin durumu yazar.</p>
+    <div class="tip"><b>Elle fiyat</b> girilmiş ürünler eşikten etkilenmez; her zaman sizin yazdığınız fiyat görünür.</div>
+  </section>
+
+  <!-- 10 -->
+  <section id="urunler" class="page">
+    <h2><span class="no">10</span> Ürünler, kâr ve yuvarlama</h2>
+    <div class="short">Her satır bir ürün. Genelde sadece <b>Kâr</b> ve <b>Yuvarlama</b>'yı değiştirirsiniz. Sonra <b>Kaydet</b>.</div>
+    <figure><img src="{{IMG:panel_urunler}}" alt="Ürün tablosu"><figcaption>Ürünler ve kâr ayarları tablosu</figcaption></figure>
+    <h3>Sütunlar tek tek</h3>
+    <table>
+      <tr><th style="width:22%">Sütun</th><th>Ne işe yarar?</th></tr>
+      <tr><td><b>Sıra</b> (˄ ˅)</td><td>Ürünü listede yukarı/aşağı taşır. TV'deki sıra budur.</td></tr>
+      <tr><td><b>Ekrandaki ad</b></td><td>TV'de yazan ad. Yazarken hazır öneriler çıkar; kutudan çıkınca büyük harfe çevrilir. En fazla 28 harf. Aynı ad iki kez kullanılamaz.</td></tr>
+      <tr><td><b>İkon</b></td><td>Adın yanındaki resim. “Otomatik” bırakırsanız ada göre seçilir.</td></tr>
+      <tr><td><b>Kaynak fiyat</b></td><td>Fiyatın Haremaltın'daki hangi üründen alınacağı. Listede her kodun yanında <b>A</b> (alış) ve <b>S</b> (satış) fiyatı yazar; doğru ürünü buradan tanırsınız. <b>Genelde değiştirmeyin.</b></td></tr>
+      <tr><td><b>Satış / Alış</b></td><td>Hesapta Haremaltın'ın satış mı alış fiyatının kullanılacağı. Normalde <b>Satış</b>.</td></tr>
+      <tr><td><b>Milyem</b></td><td><b>Boş bırakılırsa</b> (normali budur) fiyat Haremaltın'ın o ürün için verdiği fiyattan alınır. <b>Doldurursanız</b> fiyat sizin milyeminizle hesaplanır: <b>Ham = gram has × milyem</b>. Haremaltın bir ürünü kendi milyemiyle (ör. 1,32) hesaplıyor ama siz başka bir milyemle (ör. 1,64) çalışıyorsanız buraya kendi milyeminizi yazın. Satış/Alış seçimi, has altının satış mı alış fiyatının çarpılacağını belirler. Milyem doluyken Kaynak fiyat kutusu soluk görünür, çünkü kullanılmaz. Boşaltınca eski hesaba döner.</td></tr>
+      <tr><td><b>Kâr %</b></td><td>Fiyata eklenecek yüzde. %2 için <code>2</code>, %1,5 için <code>1.5</code> (nokta ile). İndirim için eksi: <code>-1</code>.</td></tr>
+      <tr><td><b>Sabit ekle ₺</b></td><td>Her fiyata eklenen sabit lira. Eksi de olabilir: <code>-25</code>.</td></tr>
+      <tr><td><b>Yuvarlama ₺</b></td><td>Sonuç bu sayının en yakın katına yuvarlanır. <code>5</code> → 5'in katı, <code>50</code> → 50'nin katı, <code>1</code> → tam lira.</td></tr>
+      <tr><td><b>Elle fiyat ₺</b></td><td>Doldurursanız otomatik hesap yerine bu fiyat gösterilir ve <b>değişmez</b>. Boşaltınca otomatiğe döner.</td></tr>
+      <tr><td><b>Ham</b></td><td>Kâr eklenmemiş fiyat: Haremaltın'dan gelen fiyat ya da milyem doluysa <b>gram has × milyem</b> (bilgi amaçlı).</td></tr>
+      <tr><td><b>Ekranda</b></td><td>TV'de görünecek fiyat. Altındaki küçük yazı, kâr ve yuvarlamanın ham fiyata ne kadar eklediğidir (ör. <b>+50 ₺</b>). Kaydetmeden önce sonucu görürsünüz.</td></tr>
+      <tr><td><b>Göster</b></td><td>Kapatırsanız ürün listede kalır ama TV'de görünmez.</td></tr>
+      <tr><td>Çöp kutusu</td><td>Ürünü siler (onay sorar).</td></tr>
+    </table>
+    <h3>Fiyat nasıl hesaplanır?</h3>
+    <p style="text-align:center;font-size:18px"><b>TV fiyatı = yuvarla( Ham fiyat × (1 + Kâr% ÷ 100) + Sabit ekle )</b></p>
+    <p style="text-align:center">Milyem boşsa <b>Ham</b> = Haremaltın fiyatı · Milyem doluysa <b>Ham</b> = gram has × milyem</p>
+    <table>
+      <tr><th>Örnek</th><th class="num">Ham</th><th>Ayar</th><th class="num">Hesap</th><th class="num">TV'de</th></tr>
+      <tr><td>1. Sadece %1 kâr</td><td class="num">10.048</td><td>Kâr 1, Yuvarlama 5</td><td class="num">10.148,48</td><td class="num"><b>10.150</b></td></tr>
+      <tr><td>2. Alış fiyatına %2 (makas)</td><td class="num">9.896 (alış)</td><td>Alış, Kâr 2, Yuvarlama 5</td><td class="num">10.093,92</td><td class="num"><b>10.095</b></td></tr>
+      <tr><td>3. Sabit 50 ₺ ekle</td><td class="num">10.048</td><td>Sabit ekle 50, Yuvarlama 50</td><td class="num">10.098</td><td class="num"><b>10.100</b></td></tr>
+      <tr><td>4. Kendi milyeminiz (has 6.000 ₺)</td><td class="num">6.000 × 1,64 = 9.840</td><td>Milyem 1.64, Kâr 0, Yuvarlama 5</td><td class="num">9.840</td><td class="num"><b>9.840</b></td></tr>
+      <tr><td>5. Milyem + %1 kâr</td><td class="num">9.840</td><td>Milyem 1.64, Kâr 1, Yuvarlama 5</td><td class="num">9.938,40</td><td class="num"><b>9.940</b></td></tr>
+      <tr><td>6. Elle fiyat</td><td class="num">(önemsiz)</td><td>Elle fiyat 10.500</td><td class="num">—</td><td class="num"><b>10.500</b></td></tr>
+    </table>
+    <h3>Hızlı işlemler</h3>
+    <ol class="steps">
+      <li><b>Bütün ürünlere aynı kârı vermek:</b> sağ üstteki sarı <b>Tümüne uygula</b> kutusunda <b>Kâr</b>'a yazın (ör. <code>1</code>) → <span class="btn">Uygula</span> → <span class="btn">Kaydet</span>. Aynı şekilde yuvarlama da verilebilir.</li>
+      <li><b>Ürün eklemek:</b> <span class="btn">Ürün ekle</span> → yeni satırda adı yazın → <b>Kaynak fiyat</b>'tan ürünü seçin → kârı girin → <span class="btn">Kaydet</span>. En fazla 16 ürün olabilir; TV'deki satırlar sayıya göre kendiliğinden küçülür.</li>
+      <li><b>Ürün silmek:</b> satırın sağındaki çöp kutusu → onay → <span class="btn">Kaydet</span>.</li>
+      <li><b>Geçici gizlemek:</b> silmek yerine <b>Göster</b> anahtarını kapatın → <span class="btn">Kaydet</span>.</li>
+      <li><b>Sırayı değiştirmek:</b> ˄ ˅ okları → <span class="btn">Kaydet</span>.</li>
+    </ol>
+    <div class="danger"><b>“satışın altında!” uyarısı:</b> Bir ürünün <b>Ekranda</b> kutusu kırmızı olur ve bu yazı çıkarsa, TV'deki fiyat Haremaltın'ın satış fiyatından düşük demektir (zararına satış riski). Kâr yüzdesini veya elle fiyatı kontrol edin. Yuvarlamadan doğan 1–2 liralık farklar uyarı sayılmaz.</div>
+  </section>
+
+  <!-- 11 -->
+  <section id="saatler" class="page">
+    <h2><span class="no">11</span> Çalışma saatleri ve tatiller</h2>
+    <div class="short">Dükkân kapalıyken internetten fiyat alınmaz; açılışta hemen alınır. Bayram gibi günleri “Özel günler”e ekleyin.</div>
+    <figure><img src="{{IMG:panel_saatler}}" alt="Çalışma saatleri kartı"><figcaption>Çalışma saatleri kartı (örnek: Pzt–Cmt 09:30–19:30, Pazar kapalı; Ramazan Bayramı ve Yılbaşı)</figcaption></figure>
+    <h3>Haftalık saatler</h3>
+    <ol class="steps">
+      <li><span class="file">Fiyat Yönetimi</span>'nde aşağı inip <b>Çalışma saatleri</b> kartını bulun.</li>
+      <li>Her gün için <b>Açık</b> anahtarı: yeşil = açık gün, gri = kapalı gün (ör. Pazar).</li>
+      <li><b>Açılış</b> ve <b>Kapanış</b> kutusuna tıklayıp saati yazın (ör. <code>09:30</code> ve <code>19:30</code>). Saat 24 saat biçimindedir: akşam 7 buçuk = <code>19:30</code>.</li>
+      <li>En alttaki <span class="btn">Kaydet</span>'e basın. Saatler hemen geçerli olur.</li>
+    </ol>
+    <table>
+      <tr><th style="width:34%">Özel durum</th><th>Nasıl girilir?</th></tr>
+      <tr><td>24 saat açık</td><td>Açılış <code>00:00</code>, Kapanış <code>00:00</code>. Satırın sonunda “24 saat açık” yazar. (Program ilk kurulduğunda her gün böyledir.)</td></tr>
+      <tr><td>Gece yarısını geçen çalışma (ör. 18:00–02:00)</td><td>Açılış <code>18:00</code>, Kapanış <code>02:00</code>. Satırda “Ertesi gün 02:00'e kadar” yazar.</td></tr>
+      <tr><td>Kapalı gün</td><td><b>Açık</b> anahtarını kapatın. Satırda “Kapalı” yazar.</td></tr>
+    </table>
+    <h3>Kapalıyken TV'de ne görünsün?</h3>
+    <p>Kartın sağındaki <b>Kapalıyken TV'de</b> seçeneklerinden birine tıklayın, sonra <span class="btn">Kaydet</span>:</p>
+    <ul>
+      <li><b>Son fiyatlar kalsın</b>: ekran olduğu gibi kalır, sağ altta “KAPALI” yazar.</li>
+      <li><b>Son fiyatlar + “Kapalıyız” yazısı</b>: fiyatların üstünde “Kapalıyız – Açılış: Yarın 09:30”. (Önerilen)</li>
+      <li><b>Sadece logo</b>: fiyatlar gizlenir; büyük logo ve açılış saati görünür.</li>
+    </ul>
+    <p>Görünümlerin resimleri için bkz. <a href="#tv">bölüm 5</a>.</p>
+    <h3>Özel günler (bayram, yılbaşı, arife…)</h3>
+    <ol class="steps">
+      <li><b>Özel günler</b> bölümünde <span class="btn">Özel gün ekle</span>'ye basın. Yeni bir satır açılır (bugünün tarihiyle).</li>
+      <li><b>Başlangıç</b>: tarihi seçin (takvim simgesine tıklayın).</li>
+      <li><b>Bitiş</b>: birden fazla günse son günü seçin. Tek günse boş bırakın.</li>
+      <li><b>Her yıl</b>: her yıl aynı tarihse işaretleyin (ör. 31 Aralık). Bayramlar her yıl başka tarihe denk geldiği için işaretlemeyin.</li>
+      <li><b>Açıklama</b>: ör. “Ramazan Bayramı” (sadece sizin için not).</li>
+      <li><b>Durum</b>: <b>Kapalı</b> (bütün gün kapalı) veya <b>Özel saat</b> (o gün farklı saat; açılış/kapanış kutuları açılır).</li>
+      <li><span class="btn">Kaydet</span>. Silmek için satırın sağındaki çöp kutusu → <span class="btn">Kaydet</span>.</li>
+    </ol>
+    <table>
+      <tr><th>Örnek</th><th>Başlangıç</th><th>Bitiş</th><th>Her yıl</th><th>Durum</th></tr>
+      <tr><td>Ramazan Bayramı (3 gün kapalı)</td><td>30.03.2027</td><td>01.04.2027</td><td>Hayır</td><td>Kapalı</td></tr>
+      <tr><td>Yılbaşı (erken kapanış)</td><td>31.12.2026</td><td>boş</td><td>Evet</td><td>Özel saat 09:30–15:00</td></tr>
+      <tr><td>Bayram arifesi (yarım gün)</td><td>29.03.2027</td><td>boş</td><td>Hayır</td><td>Özel saat 09:30–13:00</td></tr>
+    </table>
+    <div class="note"><b>Öncelik:</b> Bir tarih özel günlere eklenmişse, o gün için haftalık saatler değil <b>özel gün ayarı</b> geçerlidir. Saat dilimi her zaman Türkiye (İstanbul) saatidir.</div>
+    <div class="tip">Üstteki <b>Dükkân</b> kartı ayarların doğru olup olmadığını hemen gösterir: “Kapalı · Açılış: yarın 09:30” gibi.</div>
+  </section>
+
+  <!-- 12 -->
+  <section id="gecmis" class="page">
+    <h2><span class="no">12</span> Fiyat geçmişi ve Excel</h2>
+    <div class="short">Program her gün, her ürünün müşteriye gösterilen fiyatının <b>günlük ortalamasını</b> kendiliğinden kaydeder. Geçmiş günlere bakabilir, Excel'e aktarabilirsiniz.</div>
+    <figure><img src="{{IMG:panel_gecmis}}" alt="Fiyat geçmişi kartı"><figcaption>Fiyat geçmişi kartı. En üstteki sarı satır bugündür (gün bitene kadar değişir).</figcaption></figure>
+    <h3>Nerede?</h3>
+    <p><span class="file">Fiyat Yönetimi</span> sayfasında en alta inin: <b>Fiyat geçmişi (günlük ortalama)</b> kartı.</p>
+    <h3>Tablodaki rakamlar ne?</h3>
+    <ul>
+      <li>Her satır bir gündür; en yeni gün en üsttedir.</li>
+      <li>Ürün sütunlarındaki rakam, o gün TV'de gösterilen <b>net fiyatın ortalamasıdır</b> (kâr ve yuvarlama dahil, yani müşterinin gördüğü fiyat). Dakika dakika fiyat tutulmaz.</li>
+      <li><b>Gram has (kaynak)</b> sütunu, Haremaltın'dan gelen has altın fiyatının ortalamasıdır (kârsız, kuruşlu).</li>
+      <li>Fiyatlar sadece <b>çalışma saatlerinde</b> alındığı için ortalama mesai saatlerini kapsar. Kapalı günler listede görünmez.</li>
+      <li>Rakamın üzerine fareyle gelince o günün <b>en düşük</b>, <b>en yüksek</b>, <b>açılış</b> ve <b>kapanış</b> fiyatı ile kaç kez ölçüldüğü görünür.</li>
+    </ul>
+    <h3>Kullanım</h3>
+    <ol class="steps">
+      <li><span class="btn">Son 7 gün</span>, <span class="btn">Son 30 gün</span> veya <span class="btn">Son 90 gün</span> düğmesiyle aralığı seçin.</li>
+      <li>Gün içindeki en düşük/en yüksek fiyatı tabloda görmek için sağdaki <b>“Gün içi en düşük / en yüksek fiyatı da göster”</b> kutusunu işaretleyin.</li>
+      <li>Excel dosyası için sağ üstteki <span class="btn">Excel'e aktar</span>'a basın. Seçili aralık indirilir (<span class="file">fiyat-gecmisi-tarih.csv</span>); çift tıklayınca Excel'de açılır.</li>
+    </ol>
+    <div class="note"><b>Saklama:</b> Kayıtlar <b>2 yıl</b> tutulur, daha eskileri kendiliğinden silinir. Program güncellemelerinde geçmiş <b>silinmez</b>.</div>
+    <div class="tip">Bu tablo <b>satış kaydı değildir</b>; kimin ne aldığını değil, o gün hangi fiyattan satış yapıldığını gösterir. Geçmiş bir satışın fiyatını kontrol etmek için kullanabilirsiniz.</div>
+  </section>
+
+  <!-- 13 -->
+  <section id="menu">
+    <h2><span class="no">13</span> Menü: BURADAN BAŞLA</h2>
+    <div class="short">Program klasöründeki “BURADAN BAŞLA” (veya masaüstündeki “Kuyumcu Menü”) bütün işlemleri tek yerde toplar: istediğiniz rakama basın.</div>
+    <figure><img src="{{IMG:menu}}" alt="Menü"><figcaption>Menü penceresi. Başlıkta kurulu sürüm yazar.</figcaption></figure>
+    <table>
+      <tr><th style="width:8%">Tuş</th><th style="width:28%">İşlem</th><th>Ayrıntı</th></tr>
+      <tr><td><span class="key">1</span></td><td>İlk kurulum</td><td>Yeni bir bilgisayarda bir kez yapılır; internet gerekir (<a href="#kurulum">bölüm 15</a>).</td></tr>
+      <tr><td><span class="key">2</span></td><td>Fiyat ekranını aç</td><td>Masaüstündeki “Kuyumcu Ekran” ile aynı.</td></tr>
+      <tr><td><span class="key">3</span></td><td>Fiyat yönetimi</td><td>Masaüstündeki “Fiyat Yönetimi” ile aynı.</td></tr>
+      <tr><td><span class="key">4</span></td><td>Yönetim şifresini değiştir</td><td>Yeni şifreyi iki kez yazarsınız (yazarken yıldız görünür). En az 6 karakter; harf, rakam ve <code>. ! @ * _ - + ?</code>; Türkçe harf ve boşluk olmaz. Unutulan şifre de böyle yenilenir.</td></tr>
+      <tr><td><span class="key">5</span></td><td>Kısayolları yeniden koy</td><td>Masaüstündeki 4 kısayol silindiyse geri getirir.</td></tr>
+      <tr><td><span class="key">6</span></td><td>TV bilgisayarı ayarları</td><td>Açılışta otomatik başlatma, uyku ve ekran koruyucuyu kapatma (<a href="#kurulum">bölüm 15</a>).</td></tr>
+      <tr><td><span class="key">7</span></td><td>Kontrol et</td><td>Bağlantıyı, fiyat akışını ve fiyatların mantıklı olup olmadığını kontrol eder (ör. yarım ≈ 2 çeyrek). Sonunda “Her şey yolunda” ya da sorun listesi yazar. Program açıkken çalıştırın.</td></tr>
+      <tr><td><span class="key">8</span></td><td>Kılavuzu aç</td><td>Bu kılavuz.</td></tr>
+      <tr><td><span class="key">9</span></td><td>Kapat</td><td>Fiyat ekranını ve programı tamamen kapatır.</td></tr>
+      <tr><td><span class="key">G</span></td><td>Güncelleme yükle</td><td>Masaüstündeki “Kuyumcu Güncelle” ile aynı (<a href="#guncelleme">bölüm 14</a>).</td></tr>
+      <tr><td><span class="key">0</span></td><td>Çıkış</td><td>Menüyü kapatır.</td></tr>
+    </table>
+  </section>
+
+  <!-- 14 -->
+  <section id="guncelleme">
+    <h2><span class="no">14</span> Programı güncelleme</h2>
+    <div class="short">Size gönderilen dosyayı indirin → masaüstündeki “Kuyumcu Güncelle” → E → Enter. Ayarlarınız korunur.</div>
+    <ol class="steps">
+      <li>Gelen <b>“KuyumcuEkran-Guncelleme-…”</b> dosyasını bilgisayara <b>indirin</b>. WhatsApp'ta dosyaya tıklayıp <b>İndir/Kaydet</b>; e-postada eke tıklayıp <b>İndir</b>. Dosya <b>İndirilenler</b> klasörüne kaydolur. <b>Dosyayı açmanız gerekmez.</b></li>
+      <li>Masaüstündeki <span class="file">Kuyumcu Güncelle</span>'ye çift tıklayın.</li>
+      <li>Program dosyayı kendisi bulur, sürümleri ve <b>yenilikleri</b> listeler.</li>
+      <li><b>“Güncelleme yapılsın mı?”</b> sorusuna <span class="key">E</span> yazıp <span class="key">Enter</span>.</li>
+      <li>1–3 dakika bekleyin (internet bağlı olmalı). <b>“GÜNCELLEME TAMAMLANDI”</b> yazar ve fiyat ekranı kendiliğinden açılır. <span class="key">Enter</span> ile pencereyi kapatın.</li>
+    </ol>
+    <table>
+      <tr><th style="width:40%">Durum</th><th>Ne olur / ne yapmalı?</th></tr>
+      <tr><td>Dosya bulunamadı</td><td>Bir pencere açılır: size gönderilen dosyayı seçip <b>Aç</b> deyin.</td></tr>
+      <tr><td>“Program zaten güncel” yazdı</td><td>Bu sürüm zaten kurulu; bir şey yapılmaz.</td></tr>
+      <tr><td>“Windows bilgisayarınızı korudu” uyarısı</td><td><b>Ek bilgi</b> → <b>Yine de çalıştır</b>. İnternetten gelen dosyalarda normaldir.</td></tr>
+      <tr><td>Kuyumcu Güncelle kısayolu yok (eski sürüm)</td><td>İndirdiğiniz dosyaya çift tıklayın, içindeki <b>GUNCELLE</b>'ye çift tıklayın.</td></tr>
+    </table>
+    <div class="note"><b>Korunanlar:</b> yönetim şifresi, ürünler, kâr ve yuvarlama ayarları, çalışma saatleri, özel günler, güncelleme sıklığı, eşik, son fiyatlar. Güncellemeden önce program kendini <b>yedekler</b> (program klasöründe <span class="file">yedekler</span>).</div>
+  </section>
+
+  <!-- 15 -->
+  <section id="kurulum" class="page">
+    <h2><span class="no">15</span> Yeni bilgisayara kurulum ve TV bilgisayarı</h2>
+    <h3>İlk kurulum (yeni bilgisayarda, bir kez)</h3>
+    <ol class="steps">
+      <li>Size verilen <b>KuyumcuEkran.zip</b> dosyasına sağ tıklayın → <b>Tümünü ayıkla…</b> → <b>Ayıkla</b>. Çıkan klasörü <b>Masaüstüne</b> taşıyın. (ZIP'in içinden çalıştırmayın.)</li>
+      <li>Klasördeki <span class="file">BURADAN BAŞLA</span>'ya çift tıklayın → <span class="key">1</span>.</li>
+      <li>Bilgisayarda Python yoksa kendiliğinden kurulur; Windows izin isterse <b>Evet</b>.</li>
+      <li>“Program dosyaları hazırlanıyor” adımı 1–3 dakika sürer; pencereyi kapatmayın.</li>
+      <li><b>Şifre</b> sorulduğunda yönetim şifresini iki kez yazın (kurallar: <a href="#menu">bölüm 13</a>, tuş 4). <b>Kağıda not edin.</b></li>
+      <li>Masaüstünde 4 kısayol oluşur. “Fiyat ekranı şimdi açılsın mı?” sorusuna <span class="key">E</span>.</li>
+      <li>Program ilk açıldığında her gün 24 saat açık, eşik kapalı, güncelleme 5 dakikadır. Kendi saatlerinizi <a href="#saatler">bölüm 11</a>'e göre girin.</li>
+    </ol>
+    <h3>TV bilgisayarı ayarları</h3>
+    <p>TV'ye bağlı bilgisayarın kendi kendine çalışması için:</p>
+    <ol class="steps">
+      <li><span class="file">Kuyumcu Menü</span> → <span class="key">6</span> → <span class="key">E</span>. Bilgisayar açılınca fiyat ekranı kendiliğinden açılır; ekran ve bilgisayar uykuya geçmez; ekran koruyucu kapanır.</li>
+      <li><b>Ekranı dikey yapmak:</b> masaüstüne sağ tıklayın → <b>Görüntü ayarları</b> → <b>Ekran yönü</b> → <b>Dikey</b> → <b>Değişiklikleri koru</b>.</li>
+      <li><b>Şifresiz açılış:</b> <span class="key">Windows</span>+<span class="key">R</span> → <code>netplwiz</code> → Enter → “Kullanıcılar bu bilgisayarı kullanmak için…” işaretini kaldırın → Tamam → Windows şifresini iki kez girin. (Zorlanırsanız teknik desteğe bırakın.)</li>
+      <li>Bilgisayarı yeniden başlatın: ekran birkaç saniyede kendiliğinden açılmalı.</li>
+    </ol>
+    <div class="note">Elektrik gidip gelince bilgisayarın kendiliğinden açılması için BIOS'ta “Restore on AC Power Loss = Power On” ayarı gerekir; bunu teknisyene yaptırın. Otomatik açılışı kaldırmak için program klasöründe <span class="file">scripts</span> → <span class="file">tv_kurulum_kaldir</span>.</div>
+  </section>
+
+  <!-- 16 -->
+  <section id="sorun" class="page">
+    <h2><span class="no">16</span> Sorun giderme</h2>
+    <div class="short">Çoğu sorun: Kuyumcu Menü → 9 (kapat), sonra Kuyumcu Ekran ile düzelir. Düzelmezse bilgisayarı yeniden başlatın.</div>
+    <table>
+      <tr><th style="width:26%">Belirti</th><th style="width:30%">Olası neden</th><th>Ne yapmalı?</th></tr>
+      <tr><td>TV'de fiyat ekranı yok, masaüstü görünüyor</td><td>Ekran kapatılmış (ESC) veya bilgisayar yeni açıldı</td><td><span class="file">Kuyumcu Ekran</span>'a çift tıklayın.</td></tr>
+      <tr><td>“Sunucu başlamadı” hata penceresi</td><td>Program açılamadı</td><td>Bilgisayarı yeniden başlatıp tekrar deneyin. Olmazsa <span class="file">logs\sunucu.log</span> dosyasını desteğe gönderin.</td></tr>
+      <tr><td>Sağ altta <span class="pill bad">BAĞLANTI YOK</span></td><td>İnternet yok veya kaynak yanıt vermiyor</td><td>Başka bir site açılıyor mu bakın; modemi kontrol edin. Program kendisi tekrar dener; internet gelince düzelir.</td></tr>
+      <tr><td>Sağ altta <span class="pill gold">KAPALI</span> ama dükkân açık</td><td>Çalışma saatleri veya özel gün yanlış girilmiş</td><td>Panel → <b>Çalışma saatleri</b>: bugünün satırını ve özel günleri kontrol edin → Kaydet. Hemen fiyat için <span class="btn">Şimdi güncelle</span>.</td></tr>
+      <tr><td>Fiyatlar uzun süredir değişmiyor</td><td>Eşik yüksek, piyasa sakin veya hafta sonu</td><td>Panelde <b>Fark</b>'a bakın. Fark eşikten küçükse bu normaldir. Hemen güncellemek için <span class="btn">Şimdi güncelle</span>.</td></tr>
+      <tr><td>Fiyatlar çok sık değişiyor</td><td>Eşik kapalı veya küçük, sıklık kısa</td><td>Eşiği ±10 ₺ yapın veya sıklığı 10 dk'ya çıkarın → Kaydet.</td></tr>
+      <tr><td>Bir üründe fiyat yerine “—”</td><td>Kaynakta o kodun fiyatı yok</td><td>Panel → o satırın <b>Kaynak fiyat</b> listesinde doğru ürünü seçin → Kaydet.</td></tr>
+      <tr><td>Fiyat yanlış görünüyor</td><td>Kâr, sabit ekle veya elle fiyat hatalı</td><td>Panelde satırın <b>Ham</b> ve <b>Ekranda</b> sütunlarına bakın; <a href="#urunler">bölüm 10</a>'daki örneklerle karşılaştırın. <b>Elle fiyat</b> doluysa boşaltın.</td></tr>
+      <tr><td>“satışın altında!” uyarısı</td><td>Kâr çok düşük veya eksi</td><td>O ürünün kâr yüzdesini artırın → Kaydet.</td></tr>
+      <tr><td>Değişiklik TV'ye yansımadı</td><td>Kaydet'e basılmadı</td><td>Alttaki çubuk sarıysa <span class="btn">Kaydet</span>'e basın.</td></tr>
+      <tr><td>Panel şifreyi kabul etmiyor</td><td>Yanlış şifre / Caps Lock</td><td>Caps Lock'u kontrol edin. Unuttuysanız <span class="file">Kuyumcu Menü</span> → <span class="key">4</span>.</td></tr>
+      <tr><td>Panel açılmıyor: “bu siteye ulaşılamıyor”</td><td>Program kapalı</td><td><span class="file">Kuyumcu Ekran</span>'a çift tıklayın, 10 sn sonra tekrar deneyin.</td></tr>
+      <tr><td>TV yatay görünüyor, yazılar sığmıyor</td><td>Windows ekran yönü yatay</td><td>Ekran yönünü <b>Dikey</b> yapın (<a href="#kurulum">bölüm 15</a>).</td></tr>
+      <tr><td>Ekran bir süre sonra kararıyor</td><td>Uyku/ekran koruyucu açık</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">6</span>.</td></tr>
+      <tr><td>Kısayollar kayboldu</td><td>Silinmiş</td><td>Program klasörü → <span class="file">BURADAN BAŞLA</span> → <span class="key">5</span>.</td></tr>
+      <tr><td>Güncelleme “dosya bulunamadı” diyor</td><td>Dosya İndirilenler'de değil</td><td>Açılan pencereden dosyayı seçin veya dosyayı İndirilenler'e kaydedin.</td></tr>
+    </table>
+  </section>
+
+  <!-- 17 -->
+  <section id="sss">
+    <h2><span class="no">17</span> Sık sorulan sorular</h2>
+    <dl class="qa">
+      <dt>Fiyatları elle girmem gerekiyor mu?</dt>
+      <dd>Hayır. Fiyatlar internetten gelir; siz sadece kâr ve yuvarlamayı ayarlarsınız. İsterseniz bir ürüne <b>Elle fiyat</b> yazabilirsiniz.</dd>
+      <dt>İnternet giderse ekran kararır mı?</dt>
+      <dd>Hayır. Son fiyatlar ekranda kalır, “Canlı fiyat alınamıyor · Fiyatlar 14:30 itibarıyladır” uyarısı çıkar. İnternet gelince kendiliğinden düzelir.</dd>
+      <dt>Bilgisayar internetsiz açılırsa?</dt>
+      <dd>Program en son kaydedilen fiyatları gösterir ve bağlantı uyarısı verir.</dd>
+      <dt>Kapalıyken neden fiyat çekilmiyor?</dt>
+      <dd>Gereksiz internet trafiği olmasın ve kapalı dükkânda fiyat “canlı” görünmesin diye. Açılış saatinde ilk iş fiyatlar alınır. Gerekirse <b>Şimdi güncelle</b> kapalıyken de çalışır.</dd>
+      <dt>Eşik ile güncelleme sıklığı arasındaki fark nedir?</dt>
+      <dd><b>Sıklık</b>, fiyatların ne sıklıkla <b>alınacağıdır</b> (ör. 5 dk). <b>Eşik</b>, alınan fiyatın TV'ye ne zaman <b>yansıyacağıdır</b> (ör. has altın 10 ₺ oynayınca).</dd>
+      <dt>Elle fiyat yazdığım ürün değişir mi?</dt>
+      <dd>Hayır. Siz kutuyu boşaltana kadar o fiyat sabit kalır; eşikten de etkilenmez.</dd>
+      <dt>Yeni ürün ekleyebilir miyim?</dt>
+      <dd>Evet, en fazla 16 ürün. Bkz. <a href="#urunler">bölüm 10</a>.</dd>
+      <dt>Saatler yaz/kış değişince ayar gerekir mi?</dt>
+      <dd>Hayır. Türkiye'de yaz saati uygulaması yok; program İstanbul saatini kullanır.</dd>
+      <dt>Programı güncelleyince ayarlarım silinir mi?</dt>
+      <dd>Hayır. Şifre, ürünler, kârlar, saatler ve diğer ayarlar korunur; ayrıca otomatik yedek alınır.</dd>
+      <dt>Panele telefondan girebilir miyim?</dt>
+      <dd>Güvenlik nedeniyle varsayılan olarak hayır; panel sadece bu bilgisayarda açılır. Gerekirse teknik destek açabilir.</dd>
+      <dt>Dönen sikkeyi veya renkleri değiştirebilir miyim?</dt>
+      <dd>Bunlar program tasarımının parçasıdır; değişiklik için teknik desteğe başvurun.</dd>
+    </dl>
+  </section>
+
+  <!-- 18 -->
+  <section id="guvenlik">
+    <h2><span class="no">18</span> Güvenlik ve dikkat edilecekler</h2>
+    <ul>
+      <li><b>Yönetim şifresini</b> sadece yetkili kişilerle paylaşın ve bir kağıda not edip güvenli bir yerde saklayın.</li>
+      <li>Program klasöründeki dosyaları <b>silmeyin, adlarını değiştirmeyin, taşımayın</b>. Klasörü taşırsanız menüden <span class="key">5</span> (ve TV bilgisayarıysa <span class="key">6</span>) ile kısayolları yenileyin.</li>
+      <li>Görev çubuğundaki <b>“Kuyumcu Ekran Sunucu”</b> penceresini kapatmayın.</li>
+      <li>Sadece <b>size gönderilen</b> güncelleme dosyalarını kurun.</li>
+      <li>Program klasöründeki <span class="file">yedekler</span> klasörü güncelleme öncesi yedeklerdir; silmeyin (en yeni 5 yedek otomatik tutulur).</li>
+    </ul>
+  </section>
+
+  <!-- 19 -->
+  <section id="destek">
+    <h2><span class="no">19</span> Teknik destek için bilgiler</h2>
+    <p>Destek isterken şunları hazırlamanız işi hızlandırır:</p>
+    <table>
+      <tr><th style="width:32%">Bilgi</th><th>Nerede?</th></tr>
+      <tr><td>Kurulu sürüm</td><td><span class="file">Kuyumcu Menü</span> penceresinin başlığı (ör. “surum {{VERSION}}”).</td></tr>
+      <tr><td>Ekranın fotoğrafı</td><td>TV'nin ve/veya hata penceresinin telefonla fotoğrafı.</td></tr>
+      <tr><td>Kayıt dosyası</td><td>Program klasörü → <span class="file">logs</span> → <span class="file">sunucu.log</span></td></tr>
+      <tr><td>Kontrol sonucu</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">7</span> çıktısının fotoğrafı.</td></tr>
+    </table>
+    <div class="note">Destek veren kişi uzaktan bağlantı programıyla (ör. RustDesk) bilgisayarınıza bağlanabilir. Bağlantı kimliğini ve şifresini sadece tanıdığınız destek kişisine verin.</div>
+  </section>
+
+  <!-- 20 -->
+  <section id="kart" class="page">
+    <h2><span class="no">★</span> Hızlı başvuru kartı</h2>
+    <p>Bu sayfayı yazdırıp kasanın yanına koyabilirsiniz (<span class="key">Ctrl</span>+<span class="key">P</span>).</p>
+    <div class="card-print">
+      <div class="grid2">
+        <div class="cell"><h4>Ekranı açmak / kapatmak</h4>Aç: <b>Kuyumcu Ekran</b> (çift tık)<br>Kapat: <b>ESC</b> (olmazsa Alt+F4)</div>
+        <div class="cell"><h4>Ayar sayfası</h4><b>Fiyat Yönetimi</b> → kullanıcı adı: herhangi bir şey → şifre<br>Değiştir → <b>Kaydet</b> (alttaki çubuk)</div>
+        <div class="cell"><h4>Kâr değiştirmek</h4>Ürünün <b>Kâr %</b> kutusu (2 = %2) → Kaydet<br>Hepsine: <b>Tümüne uygula</b> → Uygula → Kaydet</div>
+        <div class="cell"><h4>Hemen güncellemek</h4>Fiyat Yönetimi → <b>Şimdi güncelle</b></div>
+        <div class="cell"><h4>Bayram / tatil</h4>Çalışma saatleri → <b>Özel gün ekle</b> → tarih, Kapalı → Kaydet</div>
+        <div class="cell"><h4>Sağ alttaki yazı</h4><b style="color:var(--ok)">CANLI</b> normal · <b style="color:#8a6420">KAPALI</b> mesai dışı · <b style="color:var(--bad)">BAĞLANTI YOK</b> internet</div>
+        <div class="cell"><h4>Kendi milyeminiz</h4>Ürünün <b>Milyem</b> kutusu (ör. 1.64) → Kaydet<br>Fiyat = gram has × milyem · Boş = Haremaltın fiyatı</div>
+        <div class="cell"><h4>Geçmiş fiyatlar</h4>Fiyat Yönetimi → en alt → <b>Fiyat geçmişi</b><br>Excel için: <b>Excel'e aktar</b></div>
+        <div class="cell"><h4>Şifre unutuldu</h4><b>Kuyumcu Menü</b> → 4 → yeni şifre</div>
+        <div class="cell"><h4>Sorun olursa</h4><b>Kuyumcu Menü</b> → 9 → sonra <b>Kuyumcu Ekran</b><br>Olmazsa bilgisayarı yeniden başlatın</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Kamil Esen Kuyumculuk · Canlı Fiyat Ekranı · sürüm {{VERSION}}</footer>
+</body>
+</html>

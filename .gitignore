@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+config/.*.tmp
+config/last_prices.json
+logs/
+config/fiyat_gecmisi.json
+config/ekran.json
+yedekler/
+.coverage
+htmlcov/
+*.zip

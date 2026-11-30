@@ -1,0 +1,114 @@
+{
+  "products": [
+    {
+      "label": "HAS ALTIN",
+      "source_code": "ALTIN",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 4.0,
+      "round_to": 3.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "ÇEYREK",
+      "source_code": "CEYREK_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "YARIM",
+      "source_code": "YARIM_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "TEK ATA",
+      "source_code": "TEK_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "CUMHURİYET ATA",
+      "source_code": "ATA_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "SARI LİRA",
+      "source_code": "ATA_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "2.5 ATA",
+      "source_code": "GREMESE_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "5'İ BİRYERDE",
+      "source_code": "ATA5_YENI",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "22 AYAR GRAM",
+      "source_code": "AYAR22",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    },
+    {
+      "label": "24 AYAR GRAM",
+      "source_code": "KULCEALTIN",
+      "field": "satis",
+      "multiplier": 1.0,
+      "add": 0.0,
+      "round_to": 5.0,
+      "manual_price": null,
+      "visible": true,
+      "icon": null
+    }
+  ]
+}

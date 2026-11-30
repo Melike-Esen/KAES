@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamil Esen Kuyumculuk</title>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/display/display.css">
+  <link rel="stylesheet" href="/display/coin-anim.css">
+</head>
+<body>
+  <!-- Ortak SVG tanımları: altın renk geçişleri ve ikonlar -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff1b8"/>
+        <stop offset="0.35" stop-color="#e9be5a"/>
+        <stop offset="0.65" stop-color="#c8922c"/>
+        <stop offset="1" stop-color="#f3d27a"/>
+      </linearGradient>
+
+      <!-- Grafik -->
+      <symbol id="i-chart" viewBox="0 0 100 100">
+        <rect x="10" y="62" width="14" height="28" fill="#c8922c"/>
+        <rect x="32" y="50" width="14" height="40" fill="#c8922c"/>
+        <rect x="54" y="56" width="14" height="34" fill="#c8922c"/>
+        <rect x="76" y="38" width="14" height="52" fill="#c8922c"/>
+        <path d="M10 50l24-18 20 10 30-26" fill="none" stroke="#e7b84f" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M72 14h16v16" fill="none" stroke="#e7b84f" stroke-width="5" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Üst lacivert bant ===== -->
+  <header class="hero">
+    <div class="brand">
+      <span class="logo-wrap"><img id="logo-img" class="monogram" src="/assets/monogram-gold.png" alt=""></span>
+      <div class="name">KamilEsen</div>
+      <div class="sub"><span class="rule"></span><span>KUYUMCULUK</span><span class="rule"></span></div>
+    </div>
+
+    <div class="photo" aria-hidden="true">
+      <div class="stage">
+        <div class="float">
+          <div class="tilt">
+            <div class="coin3d">
+              <div class="face front"><img src="/assets/photos/gremse.png" alt=""><span class="sheen"></span></div>
+              <i class="edge" style="--z:-0.940;--l:0.65"></i>
+              <i class="edge" style="--z:-0.858;--l:0.68"></i>
+              <i class="edge" style="--z:-0.777;--l:0.71"></i>
+              <i class="edge" style="--z:-0.695;--l:0.74"></i>
+              <i class="edge" style="--z:-0.613;--l:0.77"></i>
+              <i class="edge" style="--z:-0.531;--l:0.80"></i>
+              <i class="edge" style="--z:-0.450;--l:0.83"></i>
+              <i class="edge" style="--z:-0.368;--l:0.86"></i>
+              <i class="edge" style="--z:-0.286;--l:0.89"></i>
+              <i class="edge" style="--z:-0.204;--l:0.92"></i>
+              <i class="edge" style="--z:-0.123;--l:0.95"></i>
+              <i class="edge" style="--z:-0.041;--l:0.98"></i>
+              <i class="edge" style="--z:0.041;--l:0.98"></i>
+              <i class="edge" style="--z:0.123;--l:0.95"></i>
+              <i class="edge" style="--z:0.204;--l:0.92"></i>
+              <i class="edge" style="--z:0.286;--l:0.89"></i>
+              <i class="edge" style="--z:0.368;--l:0.86"></i>
+              <i class="edge" style="--z:0.450;--l:0.83"></i>
+              <i class="edge" style="--z:0.531;--l:0.80"></i>
+              <i class="edge" style="--z:0.613;--l:0.77"></i>
+              <i class="edge" style="--z:0.695;--l:0.74"></i>
+              <i class="edge" style="--z:0.777;--l:0.71"></i>
+              <i class="edge" style="--z:0.858;--l:0.68"></i>
+              <i class="edge" style="--z:0.940;--l:0.65"></i>
+              <i class="rim"></i>
+              <div class="face back"><img src="/assets/photos/gremse-arka.png" alt=""><span class="sheen"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <!-- Metalik altın: boyunca açık-koyu-açık parlama -->
+        <linearGradient id="seam-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+          <stop offset="0" stop-color="#fff3c4"/>
+          <stop offset="0.22" stop-color="#e2b65a"/>
+          <stop offset="0.45" stop-color="#a8741f"/>
+          <stop offset="0.62" stop-color="#f7dc95"/>
+          <stop offset="0.8" stop-color="#c8922c"/>
+          <stop offset="1" stop-color="#f3d27a"/>
+        </linearGradient>
+      </defs>
+      <!-- ince ikinci çizgi (lacivert tarafta) -->
+      <line class="seam-thin" x1="42.6" y1="0" x2="9.2" y2="100"/>
+      <!-- ana kalın çizgi (sahnenin kenarı) -->
+      <line class="seam-glow" x1="45.4" y1="0" x2="12" y2="100"/>
+      <line class="seam-main" x1="45.4" y1="0" x2="12" y2="100"/>
+    </svg>
+  </header>
+
+  <!-- ===== Orta bölüm ===== -->
+  <main class="content">
+    <h2 class="title"><span class="rule"></span><span>GÜNCEL SATIŞ FİYATLARI</span><span class="rule"></span></h2>
+
+    <div id="closed-banner" class="closed-banner" hidden>
+      <span class="closed-dot"></span>
+      <span>Kapalıyız <b id="closed-banner-time"></b></span>
+    </div>
+    <div id="alert" class="alert" role="alert" hidden>
+      <span class="alert-icon">!</span>
+      <span>Canlı fiyat alınamıyor · Fiyatlar <b id="alert-time">--:--</b> itibarıyladır</span>
+    </div>
+    <section class="board">
+      <div class="pill head">
+        <img class="medal" src="/assets/photos/bars.png" alt="">
+        <span class="label">ÜRÜN</span>
+        <span class="divider"></span>
+        <span class="price-head">
+          <svg class="icon small"><use href="#i-chart"/></svg>
+          <span id="price-title">SATIŞ</span>&nbsp;FİYATI (₺)
+        </span>
+      </div>
+      <div id="rows" class="rows"></div>
+    </section>
+    <div id="closed-logo" class="closed-logo" hidden>
+      <img src="/assets/monogram-gold.png" alt="">
+      <div class="closed-logo-name">KamilEsen</div>
+      <div class="closed-logo-sub">KUYUMCULUK</div>
+      <div class="closed-logo-open" id="closed-logo-time"></div>
+    </div>
+  </main>
+
+  <!-- ===== Alt lacivert bant ===== -->
+  <svg class="band" viewBox="0 0 1080 220" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,120 1080,30 1080,220 0,220" fill="#14203a"/>
+    <polygon points="0,160 520,220 0,220" fill="#1d2d4d"/>
+    <line x1="330" y1="92.5" x2="1080" y2="30" stroke="url(#g-gold)" stroke-width="7"/>
+  </svg>
+  <footer class="footer">
+    <span id="clock">&nbsp;</span>
+    <span id="last-update">Güncelleme --:--:--</span>
+    <span class="right">
+      <span id="mock" class="mock" hidden>TEST VERİSİ</span>
+      <span id="status" class="status offline"><i></i><b>BAĞLANIYOR</b></span>
+    </span>
+  </footer>
+
+  <script src="/display/display.js"></script>
+</body>
+</html>

@@ -382,7 +382,7 @@ body {
 }
 .price .value { color: var(--navy-text); }
 .price.missing .value { opacity: 0.45; }
-/* Fiyat değişince (ad ile fiyat arasında): artış yeşil ▲, düşüş kırmızı ▼; yanıp söner, sonra kaybolur */
+/* Son değişimin yönü (ad ile fiyat arasında): artış yeşil ▲, düşüş kırmızı ▼ */
 .trend {
   justify-self: center;
   font-size: min(2.6vh, calc(var(--rh, 100vh) * 0.5));
@@ -390,8 +390,6 @@ body {
 }
 .pill[data-trend="up"] .trend   { color: var(--up); }
 .pill[data-trend="down"] .trend { color: var(--down); }
-.pill[data-trend] .trend { animation: trend-blink 0.6s ease-in-out infinite; }
-@keyframes trend-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
 
 .fit { display: inline-block; white-space: nowrap; transform-origin: left center; }
 .price .fit { transform-origin: right center; }

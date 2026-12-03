@@ -100,7 +100,7 @@
     price.append(valueWrap);
     price.classList.toggle("missing", priceText(row) === "—");
 
-    // Fiyat değişince: artışta yeşil ▲, düşüşte kırmızı ▼ yanıp söner, sonra kaybolur
+    // Son değişimin yönü: artınca yeşil ▲, düşünce kırmızı ▼ (bir sonraki değişime kadar kalır)
     pill.append(name, el("span", "trend"), el("span", "divider"), price);
     return pill;
   }
@@ -117,12 +117,7 @@
     pill.classList.remove("up", "down", "enter");
     void pill.offsetWidth; // animasyonu baştan başlat
     pill.classList.add(direction);
-    // Yanıp sönme bitince ok da kaybolur (kalıcı değil)
-    pill._flashTimer = setTimeout(() => {
-      pill.classList.remove(direction);
-      delete pill.dataset.trend;
-      pill.querySelector(".trend").textContent = "";
-    }, flashSeconds * 1000);
+    pill._flashTimer = setTimeout(() => pill.classList.remove(direction), flashSeconds * 1000);
   }
 
   function directionFor(row) {

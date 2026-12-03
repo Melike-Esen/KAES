@@ -242,7 +242,7 @@
           <li><b>Tarih ve saat</b> (anlık saat).</li>
           <li><b>“Güncelleme 21:18 · Haremaltın”</b>: TV'deki fiyatların hangi saatte alındığı ve kaynağı.</li>
           <li><b>Durum:</b> CANLI / KAPALI / BAĞLANTI YOK (aşağıdaki tablo).</li>
-          <li><b>HAS A / S</b>: Haremaltın'ın gram has <b>alış</b> ve <b>satış</b> fiyatı. Müşteri için değil, sizin anlık hesaplarınız için; bilerek küçük ve soluk yazılır. Değişim eşiğinden etkilenmez, her fiyat çekiminde yenilenir.</li>
+          <li><b>A / S</b>: Haremaltın'ın gram has <b>alış</b> ve <b>satış</b> fiyatı. Müşteri için değil, sizin anlık hesaplarınız için; bilerek küçük ve soluk yazılır. <b>Canlıdır</b>: Haremaltın'daki her değişimle (birkaç saniyede bir) yenilenir, güncelleme sıklığı ve eşikten etkilenmez.</li>
         </ol>
       </div>
     </div>
@@ -544,7 +544,15 @@
   <!-- 14 -->
   <section id="guncelleme">
     <h2><span class="no">14</span> Programı güncelleme</h2>
-    <div class="short">Size gönderilen dosyayı indirin → masaüstündeki “Kuyumcu Güncelle” → E → Enter. Ayarlarınız korunur.</div>
+    <div class="short">Program <b>kendini otomatik günceller</b>; sizin bir şey yapmanız gerekmez. Ayarlarınız korunur.</div>
+    <h3>Otomatik güncelleme (1.7.0 ve sonrası)</h3>
+    <p>Program internete bağlıyken 15 dakikada bir yeni sürüm olup olmadığına bakar. Yeni sürüm varsa kendisi indirir, önce <b>yedek alır</b>, kurar ve fiyat ekranını yeniden açar. Bu sırada ekran <b>yaklaşık 1 dakika</b> kapanıp açılabilir; bu normaldir.</p>
+    <ul>
+      <li>Şifreniz, kâr / milyem ayarlarınız, ürünleriniz, çalışma saatleriniz ve fiyat geçmişiniz <b>değişmez</b>.</li>
+      <li>Bir sorun olursa ekran eski hâliyle yeniden açılır ve aynı sürüm 6 saat sonra tekrar denenir.</li>
+      <li>Yapılanlar <span class="file">logs\otomatik_guncelleme.log</span> dosyasına yazılır (destek için).</li>
+    </ul>
+    <h3>Elle güncelleme (gerekirse)</h3>
     <ol class="steps">
       <li>Gelen <b>“KuyumcuEkran-Guncelleme-…”</b> dosyasını bilgisayara <b>indirin</b>. WhatsApp'ta dosyaya tıklayıp <b>İndir/Kaydet</b>; e-postada eke tıklayıp <b>İndir</b>. Dosya <b>İndirilenler</b> klasörüne kaydolur. <b>Dosyayı açmanız gerekmez.</b></li>
       <li>Masaüstündeki <span class="file">Kuyumcu Güncelle</span>'ye çift tıklayın.</li>

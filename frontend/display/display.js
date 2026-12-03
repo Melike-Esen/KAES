@@ -149,6 +149,23 @@
   window.addEventListener("resize", fitAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 
+  /** Alttaki "Güncelleme … · Haremaltın": sığmazsa yavaşça sağa-sola kayar, sığarsa sabit durur. */
+  const footerTextEl = updateEl.querySelector(".mq");
+  function setFooterText(text) {
+    if (footerTextEl.textContent !== text) footerTextEl.textContent = text;
+    fitFooter();
+  }
+  function fitFooter() {
+    const overflow = footerTextEl.scrollWidth - updateEl.clientWidth;
+    const scroll = overflow > 1;
+    updateEl.classList.toggle("scroll", scroll);
+    if (scroll) {
+      updateEl.style.setProperty("--mq-dist", Math.ceil(overflow) + "px");
+      updateEl.style.setProperty("--mq-time", Math.max(4, overflow / 25).toFixed(1) + "s");
+    }
+  }
+  window.addEventListener("resize", fitFooter);
+
   function render(payload) {
     const rows = payload.rows || [];
     const sameLayout =
@@ -171,8 +188,8 @@
     lastMessageAt = Date.now();
     lastUpdateIso = payload.last_update || lastUpdateIso;
     titleEl.textContent = payload.price_title || "SATIŞ";
-    updateEl.textContent = "Güncelleme " + formatTime(payload.last_update).slice(0, 5) +
-      "  ·  " + (payload.source || "Haremaltın");
+    setFooterText("Güncelleme " + formatTime(payload.last_update).slice(0, 5) +
+      "  ·  " + (payload.source || "Haremaltın"));
     mockEl.hidden = !payload.mock;
     showHasLive(payload.has_live);
     serverOnline = Boolean(payload.online);
@@ -214,6 +231,7 @@
     const online = connected && (serverOnline || closedNow);
     statusEl.className = "status " + (!online ? "offline" : closedNow ? "closed" : "online");
     statusEl.querySelector("b").textContent = !online ? "BAĞLANTI YOK" : closedNow ? "KAPALI" : "CANLI";
+    fitFooter(); // durum yazısının genişliği değişince alttaki yazıya kalan yer de değişir
 
     // Kesinti uzarsa belirgin uyarı: fiyatlar ekranda kalır ama hangi saate ait olduğu yazılır
     if (online) {
@@ -244,6 +262,7 @@
       try {
         const msg = JSON.parse(event.data);
         if (msg.type === "prices") render(msg);
+        else if (msg.type === "has_live") showHasLive(msg);   // sürekli bağlantıdan anlık has A/S
       } catch (err) {
         console.error("Geçersiz mesaj", err);
       }

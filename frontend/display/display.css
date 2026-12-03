@@ -445,7 +445,15 @@ body {
   z-index: 2;
 }
 .footer > * { white-space: nowrap; }
-#last-update { text-align: center; overflow: hidden; text-overflow: ellipsis; }
+#last-update { text-align: center; overflow: hidden; }
+#last-update .mq { display: inline-block; }
+/* Sığmayınca: kenarlarda kısa bekleyip yavaşça sağa-sola kayar (yazının tamamı okunur) */
+#last-update.scroll { text-align: left; }
+#last-update.scroll .mq { animation: mq var(--mq-time, 6s) ease-in-out infinite alternate; }
+@keyframes mq {
+  0%, 18% { transform: translateX(0); }
+  82%, 100% { transform: translateX(calc(-1 * var(--mq-dist, 0px))); }
+}
 .footer .right { display: flex; justify-content: flex-end; align-items: center; gap: 1.4vh; }
 #clock { font-weight: 600; color: var(--gold-light); }
 

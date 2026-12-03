@@ -1,3 +1,8 @@
+Sürüm 1.8.0
+ - LAPTOPTAN YÖNETİM: milyem, kâr ve diğer ayarlar dükkândaki laptoptan yapılabilir; Kaydet'e basınca
+   TV'deki fiyatlar anında yenilenir. Kasada bir kez: Kuyumcu Menü -> U -> A. Laptop aynı Wi-Fi'de olmalı.
+ - Güvenlik: yönetim paneline 10 dakikada 10 hatalı şifre denemesi yapan cihaz 10 dakika bekletilir.
+
 Sürüm 1.7.3
  - TV: sol üstteki has fiyatı eski biçimine döndü: A6.172,05  S6.196,88
 

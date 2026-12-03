@@ -194,7 +194,11 @@ Yayının biçimi değişirse ekranda "bağlantı yok" uyarısı çıkar ve son 
 ## Güvenlik notları
 
 - Yönetim şifresi yalnızca yerel `.env` dosyasındadır; depoya ve paketlere girmez.
-- Sunucu varsayılan olarak yalnızca `127.0.0.1` adresini dinler. Panele başka cihazdan girmek için `HOST=0.0.0.0` gerekir; bağlantı HTTP olduğundan yalnızca dükkânın kendi ağında kullanın.
+- Sunucu varsayılan olarak yalnızca `127.0.0.1` adresini dinler.
+- **Laptoptan yönetim:** menü → `U` (`scripts/uzaktan_yonetim.ps1`) `HOST=0.0.0.0` yapar ve 8000 portuna yalnızca
+  yerel ağdan (`LocalSubnet`) izin veren bir güvenlik duvarı kuralı ekler; `K` ile geri alınır. Bağlantı HTTP olduğundan
+  yalnızca dükkânın kendi ağında kullanın.
+- Yönetim paneli cihaz başına şifre deneme sınırı uygular: 10 dakikada 10 hatalı deneme → 10 dakika engel (`login_guard.py`).
 
 ## Görseller
 

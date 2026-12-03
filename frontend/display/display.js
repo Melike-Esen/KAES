@@ -71,7 +71,8 @@
   const hasLiveEl = document.getElementById("has-live");
   const hasAlisEl = document.getElementById("has-alis");
   const hasSatisEl = document.getElementById("has-satis");
-  const hasFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Dükkân sahibinin yazdığı gibi: binlik nokta yok, 2 kuruş basamağı ("6122,73  6127,52")
+  const hasFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
   function showHasLive(has) {
     const fmt = (v) => (typeof v === "number" ? hasFormat.format(v) : "—");
     hasLiveEl.hidden = !has;

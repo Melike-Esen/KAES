@@ -1,3 +1,6 @@
+Sürüm 1.7.3
+ - TV: sol üstteki has fiyatı eski biçimine döndü: A6.172,05  S6.196,88
+
 Sürüm 1.7.2
  - TV: sol üstteki has fiyatında A/S harfleri kaldırıldı; sadece alış ve satış yan yana:
    6122,73  6127,52 (binlik nokta yok).

@@ -279,7 +279,7 @@ body {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px 16.6vh;
+  grid-template-columns: minmax(0, 1fr) 3vh 1px 16.6vh;
   align-items: center;
   column-gap: 1.2vh;
   padding: 0 2.6vh 0 2.4vh;
@@ -382,14 +382,14 @@ body {
 }
 .price .value { color: var(--navy-text); }
 .price.missing .value { opacity: 0.45; }
-.price .arrow {
-  position: absolute;
-  right: -2vh;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.3vh;
-  visibility: hidden;
+/* Son değişimin yönü (ad ile fiyat arasında): artış yeşil ▲, düşüş kırmızı ▼ */
+.trend {
+  justify-self: center;
+  font-size: min(2.6vh, calc(var(--rh, 100vh) * 0.5));
+  line-height: 1;
 }
+.pill[data-trend="up"] .trend   { color: var(--up); }
+.pill[data-trend="down"] .trend { color: var(--down); }
 
 .fit { display: inline-block; white-space: nowrap; transform-origin: left center; }
 .price .fit { transform-origin: right center; }
@@ -400,8 +400,6 @@ body {
 .pill.down { --flash: rgba(192, 57, 43, 0.14); }
 .pill.up .value   { color: var(--up); }
 .pill.down .value { color: var(--down); }
-.pill.up .arrow   { visibility: visible; color: var(--up); }
-.pill.down .arrow { visibility: visible; color: var(--down); }
 
 /* Değişen fiyat kısa bir an büyüyüp parlasın */
 .pill.up .price .fit, .pill.down .price .fit { animation: pop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
@@ -445,15 +443,9 @@ body {
   z-index: 2;
 }
 .footer > * { white-space: nowrap; }
-#last-update { text-align: center; overflow: hidden; }
+/* Hareket etmez; sığmazsa JS yazıyı biraz küçültür */
+#last-update { text-align: center; overflow: hidden; text-overflow: ellipsis; font-size: 1.35vh; }
 #last-update .mq { display: inline-block; }
-/* Sığmayınca: kenarlarda kısa bekleyip yavaşça sağa-sola kayar (yazının tamamı okunur) */
-#last-update.scroll { text-align: left; }
-#last-update.scroll .mq { animation: mq var(--mq-time, 6s) ease-in-out infinite alternate; }
-@keyframes mq {
-  0%, 18% { transform: translateX(0); }
-  82%, 100% { transform: translateX(calc(-1 * var(--mq-dist, 0px))); }
-}
 .footer .right { display: flex; justify-content: flex-end; align-items: center; gap: 1.4vh; }
 #clock { font-weight: 600; color: var(--gold-light); }
 

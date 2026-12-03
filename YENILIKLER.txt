@@ -1,3 +1,6 @@
+Sürüm 1.8.4
+ - TV: fiyat okları yeniden SABİT: artınca yeşil ▲, düşünce kırmızı ▼; bir sonraki değişime kadar kalır.
+
 Sürüm 1.8.3
  - TV: fiyat okları (yeşil ▲ / kırmızı ▼) artık kalıcı değil: birkaç saniye yanıp söner, sonra kaybolur.
 

@@ -11,7 +11,11 @@ $KORUNAN_DOSYALAR = @(".env", "products.json", "settings.json", "ekran.json", "l
 $KORUNAN_KLASORLER = @(".venv", "logs", "yedekler", "__pycache__")
 
 function Yaz([string]$m, [string]$renk = "Gray") { Write-Host $m -ForegroundColor $renk }
-function Dur([string]$m) { Yaz ""; Yaz "[!] $m" "Red"; Yaz ""; Read-Host "Kapatmak için Enter'a basın" | Out-Null; exit 1 }
+function Dur([string]$m) {
+    Yaz ""; Yaz "[!] $m" "Red"; Yaz ""
+    if (-not $Sessiz) { Read-Host "Kapatmak için Enter'a basın" | Out-Null }   # sessiz modda (otomatik) beklemeden çık
+    exit 1
+}
 function Program-Mi([string]$yol) {
     return $yol -and (Test-Path -LiteralPath (Join-Path $yol "backend\app\main.py")) -and
         (Test-Path -LiteralPath (Join-Path $yol "scripts\baslat.bat"))
@@ -32,6 +36,8 @@ if (-not (Program-Mi $Kaynak)) {
 $Kaynak = (Resolve-Path -LiteralPath $Kaynak).Path
 
 # 1) Kurulu programı bul: önce masaüstü kısayolu, sonra olası klasörler, en son kullanıcıya sor
+#    Sessiz (otomatik) modda tahmin yapılmaz: verilen klasör geçerli değilse durulur
+if ($Sessiz -and -not (Program-Mi $Hedef)) { Dur "Otomatik güncelleme: kurulu program klasörü geçersiz ($Hedef)." }
 if (-not (Program-Mi $Hedef)) {
     $Hedef = $null
     $masaustu = [Environment]::GetFolderPath("Desktop")

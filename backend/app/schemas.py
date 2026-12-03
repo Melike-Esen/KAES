@@ -196,6 +196,10 @@ class Settings(BaseModel):
     has_code: str = DEFAULT_HAS_CODE
     retry_seconds: float = Field(default=30, ge=5, le=600)   # başarısız çekimden sonra tekrar deneme
     max_retries: int = Field(default=3, ge=0, le=10)
+    # Otomatik güncelleme: GitHub Releases'ta yeni sürüm çıkınca kendini günceller
+    auto_update: bool = True
+    update_repo: str = Field(default="Melike-Esen/KAES", pattern=r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+    update_check_minutes: float = Field(default=15, ge=5, le=1440)
 
 
 class Quote(BaseModel):

@@ -58,6 +58,8 @@ class PriceState:
     is_open: bool = True
     next_fetch: Optional[datetime] = None
     retries: int = 0
+    live_has: Optional[Quote] = None          # sürekli bağlantıdan gelen son has alış/satış
+    live_has_at: Optional[datetime] = None
 
 
 class Hub:
@@ -296,8 +298,15 @@ class PriceService:
             "has_live": self._has_live(),
         }
 
+    async def on_live_has(self, quote: Quote) -> None:
+        """Sürekli bağlantıdan yeni has alış/satış: saklanır ve ekranlara hemen gönderilir."""
+        self.state = replace(self.state, live_has=quote, live_has_at=self._now())
+        await self.hub.broadcast({"type": "has_live", "alis": quote.alis, "satis": quote.satis})
+
     def _has_live(self) -> Optional[dict[str, Optional[float]]]:
-        quote = self.state.quotes.get(self.state.settings.has_code)
+        s = self.state
+        newer_stream = s.live_has is not None and (s.last_fetch is None or (s.live_has_at or s.last_fetch) >= s.last_fetch)
+        quote = s.live_has if newer_stream else s.quotes.get(s.settings.has_code)
         if quote is None or (quote.alis is None and quote.satis is None):
             return None
         return {"alis": quote.alis, "satis": quote.satis}

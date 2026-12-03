@@ -76,6 +76,19 @@ copy .env.example .env          &:: ADMIN_PASSWORD değerini değiştirin
 .venv\Scripts\python -m pytest --cov=backend
 ```
 
+### Otomatik güncelleme
+
+Kurulu program (1.7.0+) `update_check_minutes` dakikada bir (varsayılan 15) GitHub'daki son Release'e bakar
+(`https://api.github.com/repos/<update_repo>/releases/latest`). Etiket kurulu sürümden yeniyse ve Release'te
+`KuyumcuEkran-Guncelleme-X.Y.Z.zip` varsa `scripts/otomatik_guncelle.ps1` gizli olarak başlatılır: zip yalnızca
+o deponun Release adresinden indirilir, içindeki `VERSION` doğrulanır ve `scripts/guncelle.ps1 -Sessiz` çalışır
+(yedek → kopyalama → bileşenler → ekranı yeniden açma). Kayıt: `logs/otomatik_guncelleme.log`.
+
+- Sadece **yayınlanmış Release** müşteriye gider; `develop`'a yapılan işler gitmez. Taslak ve ön sürümler atlanır.
+- Başarısız bir sürüm 6 saat tekrar denenmez (`logs/otomatik_guncelleme.json`); hata olursa ekran yeniden açılır.
+- Program klasöründe `.git` varsa (geliştirme kopyası) otomatik güncelleme çalışmaz.
+- Kapatmak için `config/settings.json` → `"auto_update": false`.
+
 ### Paket ve sürüm çıkarma
 
 ```bat
@@ -159,6 +172,8 @@ Yanıtlar `{"success", "data", "error"}` zarfıyla döner.
 | `price_title` | `SATIŞ` | Fiyat sütunu başlığı |
 | `flash_seconds` | `2.5` | Fiyat değişince renkli yanıp sönme süresi |
 | `socket` | Haremaltın | Canlı yayın adresi ve olay adı |
+| `auto_update` / `update_check_minutes` | `true` / `15` | GitHub Releases'tan otomatik güncelleme |
+| `update_repo` | `Melike-Esen/KAES` | Güncellemelerin alındığı depo |
 | `endpoints` | boş | Yedek HTTP kaynakları |
 
 Panelden değişen ayarlar bu dosyaya yazılır; diğer alanlar korunur.

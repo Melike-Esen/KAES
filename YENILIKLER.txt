@@ -1,3 +1,10 @@
+Sürüm 1.7.0
+ - OTOMATİK GÜNCELLEME: program yeni sürüm çıkınca kendini günceller (15 dakikada bir kontrol).
+   Önce yedek alır, ayarlarınızı korur, ekranı yeniden açar. Artık dosya göndermeye gerek yok.
+ - TV: sol üstteki has fiyatı artık CANLI: Haremaltın'daki her değişimle birkaç saniyede bir yenilenir.
+   Biçim sadeleşti: A6.172,05  S6.196,88
+ - TV: alttaki "Güncelleme ... Haremaltın" yazısı sığmazsa yavaşça kayarak tamamı gösterilir.
+
 Sürüm 1.6.1
  - TV: sağ alttaki CANLI yazısı çok daha büyük ve belirgin.
  - TV: sol üstteki HAS alış/satış yazısı daha silik (müşterinin dikkatini çekmesin).

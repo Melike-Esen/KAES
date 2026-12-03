@@ -7,6 +7,7 @@ import logging
 import os
 import re
 import secrets
+import sys
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Any, AsyncIterator
@@ -21,6 +22,8 @@ from fastapi.staticfiles import StaticFiles
 
 from .config_store import ConfigError, ConfigStore
 from .kiosk import close_kiosk, is_local
+from .has_stream import HasStream
+from .updater import Updater
 from .pricing import build_preview_rows
 from .schemas import MAX_PRODUCTS, WEEKDAY_NAMES, ProductList, WorkSettings, label_errors
 from .schedule import now_istanbul
@@ -45,6 +48,24 @@ def ok(data: Any) -> dict[str, Any]:
     return {"success": True, "data": data, "error": None}
 
 
+async def _update_loop(service: PriceService, client: httpx.AsyncClient) -> None:
+    """GitHub'daki yeni sürümü belirli aralıklarla kontrol eder; yeniyse otomatik güncellemeyi başlatır.
+    Geliştirme bilgisayarında (.git klasörü varsa) çalışmaz: çalışma kopyasının üzerine yazmasın."""
+    if (ROOT / ".git").exists() or sys.platform != "win32":
+        log.info("Otomatik güncelleme bu bilgisayarda kapalı (geliştirme kopyası veya Windows değil)")
+        return
+    updater = Updater(client, VERSION, ROOT / "logs" / "otomatik_guncelleme.json")
+    await asyncio.sleep(120)  # açılışta önce ekran otursun
+    while True:
+        settings = service.state.settings
+        if settings.auto_update and not service.is_mock():
+            try:
+                await updater.check(settings.update_repo)
+            except Exception:
+                log.exception("Güncelleme kontrolünde beklenmeyen hata")
+        await asyncio.sleep(settings.update_check_minutes * 60)
+
+
 def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -54,14 +75,21 @@ def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> F
             service.load_cache()
             app.state.service = service
             task = asyncio.create_task(service.run_forever()) if start_loop else None
+            # Sol üstteki has A/S: Haremaltın'a sürekli bağlı kalır (test verisinde bağlanmaz)
+            has_task = asyncio.create_task(HasStream(service.on_live_has).run(
+                lambda: service.state.settings,
+                lambda: not service.is_mock() and service.state.settings.socket.enabled,
+            )) if start_loop else None
+            update_task = asyncio.create_task(_update_loop(service, client)) if start_loop else None
             log.info("Başladı. MOCK=%s", service.is_mock())
             try:
                 yield
             finally:
-                if task:
-                    task.cancel()
-                    with suppress(asyncio.CancelledError):
-                        await task
+                for running in (task, has_task, update_task):
+                    if running:
+                        running.cancel()
+                        with suppress(asyncio.CancelledError):
+                            await running
                 await service.close()
 
     app = FastAPI(title="Kuyumcu Ekran", lifespan=lifespan, docs_url=None, redoc_url=None)

@@ -1,3 +1,7 @@
+Sürüm 1.6.1
+ - TV: sağ alttaki CANLI yazısı çok daha büyük ve belirgin.
+ - TV: sol üstteki HAS alış/satış yazısı daha silik (müşterinin dikkatini çekmesin).
+
 Sürüm 1.6.0
  - TV: ürün adlarının yanındaki resimler kaldırıldı; satırlar daha sade.
  - TV: sağ alttaki CANLI yazısı daha büyük ve belirgin.

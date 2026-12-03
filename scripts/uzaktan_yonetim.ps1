@@ -9,6 +9,8 @@ $ErrorActionPreference = "Stop"
 $root = if ($Kok) { $Kok } else { Split-Path -Parent $PSScriptRoot }
 $envPath = Join-Path $root ".env"
 $KURAL = "Kuyumcu Ekran - yonetim paneli"
+$KURAL_AD = "Kuyumcu Ekran - bilgisayar adi"
+$SABIT_AD = "KUYUMCU-KASA"   # laptoptaki sabit adres: http://kuyumcu-kasa:8000/admin
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Env-Oku([string]$anahtar, [string]$varsayilan) {
@@ -29,14 +31,15 @@ function Env-Yaz([string]$anahtar, [string]$deger) {
     if (-not $bulundu) { $out = @($out) + "$anahtar=$deger" }
     [IO.File]::WriteAllLines($envPath, [string[]]$out, $utf8)
 }
-function Adresler([string]$port) {
-    # Sadece modeme bağlı (varsayılan ağ geçidi olan) gerçek ağ kartı; sanal kartlar (VirtualBox vb.) hariç
+function Ad-Uygun([string]$ad) { return $ad -cmatch '^[A-Za-z][A-Za-z0-9-]{0,14}$' }
+function Adresler([string]$port, [string]$ad) {
+    $liste = @()
+    # Sabit adres: bilgisayarın adı (modem yeniden başlasa da değişmez)
+    if (Ad-Uygun $ad) { $liste += "http://$($ad.ToLowerInvariant()):$port/admin" }
+    # Yedek: modeme bağlı gerçek ağ kartının IP'si (sanal kartlar hariç); modem yeniden başlayınca değişebilir
     $ipler = Get-NetIPConfiguration -ErrorAction SilentlyContinue | Where-Object { $_.IPv4DefaultGateway } |
         ForEach-Object { $_.IPv4Address.IPAddress } | Where-Object { $_ -and $_ -notlike "169.254.*" }
-    $liste = @(foreach ($ip in $ipler) { "http://${ip}:$port/admin" })
-    # Bilgisayar adı da çalışabilir (IP değişse bile); Türkçe harf içeriyorsa adreste kullanılamaz
-    $ad = $env:COMPUTERNAME
-    if ($ad -match '^[A-Za-z0-9-]+$') { $liste += "http://$($ad.ToLowerInvariant()):$port/admin" }
+    foreach ($ip in $ipler) { $liste += "http://${ip}:$port/admin" }
     return $liste
 }
 
@@ -74,11 +77,32 @@ if ($Islem -eq "ac") {
         # Sadece aynı yerel ağdan (LocalSubnet) gelen bağlantılar; internetten erişilemez
         New-NetFirewallRule -DisplayName $KURAL -Direction Inbound -Protocol TCP -LocalPort $port `
             -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
+        # Laptop bu bilgisayarı ADIYLA bulabilsin (LLMNR 5355, NetBIOS ad 137); yine sadece yerel ağ
+        Get-NetFirewallRule -DisplayName $KURAL_AD -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+        New-NetFirewallRule -DisplayName $KURAL_AD -Direction Inbound -Protocol UDP -LocalPort 5355, 137 `
+            -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
+    }
+    $ad = $env:COMPUTERNAME
+    if (-not $Deneme -and -not (Ad-Uygun $ad)) {
+        Write-Host ""
+        Write-Host "Bu bilgisayarın adı ($ad) adreste kullanılamıyor (Türkçe harf veya uzun ad)." -ForegroundColor Yellow
+        Write-Host "Sabit bir adres için bilgisayarın adı '$SABIT_AD' yapılabilir. Yeni ad, bilgisayar"
+        Write-Host "bir sonraki yeniden başlatıldığında geçerli olur (TV ekranı açılışta kendiliğinden gelir)."
+        $c = Read-Host "Bilgisayarın adı $SABIT_AD yapılsın mı? (E/H)"
+        if ($c -match '^[EeYy]') {
+            try {
+                Rename-Computer -NewName $SABIT_AD -Force -ErrorAction Stop
+                $ad = $SABIT_AD
+                Write-Host "[OK] Ad değiştirildi. Dükkân kapanınca bilgisayarı yeniden başlatın." -ForegroundColor Green
+            } catch { Write-Host "Ad değiştirilemedi: $($_.Exception.Message)" -ForegroundColor Red }
+        }
     }
     Write-Host "[OK] Laptoptan yönetim AÇILDI." -ForegroundColor Green
 } else {
     Env-Yaz "HOST" "127.0.0.1"
-    if (-not $Deneme) { Get-NetFirewallRule -DisplayName $KURAL -ErrorAction SilentlyContinue | Remove-NetFirewallRule }
+    if (-not $Deneme) {
+        foreach ($k in $KURAL, $KURAL_AD) { Get-NetFirewallRule -DisplayName $k -ErrorAction SilentlyContinue | Remove-NetFirewallRule }
+    }
     Write-Host "[OK] Laptoptan yönetim KAPATILDI; panel sadece bu bilgisayardan açılır." -ForegroundColor Green
 }
 
@@ -95,16 +119,21 @@ if (-not $Deneme) {
 }
 
 if ($Islem -eq "ac") {
-    $liste = Adresler $port
+    $liste = Adresler $port $ad
     Write-Host ""
     if (-not $liste) { Write-Host "Ağ bağlantısı bulunamadı: bu bilgisayar modeme bağlı mı?" -ForegroundColor Red }
     Write-Host "LAPTOPTA tarayıcıyı açıp şu adresi yazın:" -ForegroundColor Cyan
-    foreach ($a in $liste) { Write-Host "    $a" -ForegroundColor White }
+    $ilk = $true
+    foreach ($a in $liste) {
+        $etiket = if ($ilk -and (Ad-Uygun $ad)) { "  (SABİT adres - hiç değişmez)" } elseif ($ilk) { "" } else { "  (yedek - modem yeniden başlarsa değişebilir)" }
+        Write-Host "    $a$etiket" -ForegroundColor White
+        $ilk = $false
+    }
     Write-Host ""
     Write-Host "Kullanıcı adı: herhangi bir şey   Şifre: yönetim şifresi"
     Write-Host "Laptop ile bu bilgisayar AYNI Wi-Fi / modeme bağlı olmalı."
     Write-Host "Windows 'erişime izin verilsin mi' diye sorarsa 'Erişime izin ver' deyin."
-    Write-Host "Adres bir gün çalışmazsa (modem yeniden başladıysa) bu seçeneği tekrar açıp yeni adrese bakın."
+    Write-Host "Sabit adres açılmazsa yedek adresi deneyin; o da değiştiyse bu seçeneği tekrar açıp bakın."
     if ($liste) { try { Set-Clipboard -Value $liste[0]; Write-Host "(İlk adres panoya kopyalandı.)" -ForegroundColor DarkGray } catch {} }
 }
 if (-not $Deneme) { Write-Host ""; Read-Host "Kapatmak için Enter'a basın" | Out-Null }

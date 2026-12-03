@@ -1,3 +1,7 @@
+Sürüm 1.7.2
+ - TV: sol üstteki has fiyatında A/S harfleri kaldırıldı; sadece alış ve satış yan yana:
+   6122,73  6127,52 (binlik nokta yok).
+
 Sürüm 1.7.1
  - Otomatik güncelleme artık GitHub'daki 'deploy' dalını izler: yeni sürüm oraya gönderilince
    program en geç 15 dakika içinde kendini günceller.

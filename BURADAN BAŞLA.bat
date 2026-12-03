@@ -28,12 +28,14 @@ echo      7  Kontrol et  (baglanti ve fiyatlar dogru mu?)
 echo      8  Kullanim kilavuzunu ac
 echo      9  Fiyat ekranini ve sunucuyu kapat
 echo      G  Guncelleme yukle  (size gonderilen guncelleme dosyasini kurar)
+echo      U  Laptoptan yonetim  (ayni Wi-Fi'deki laptoptan fiyat ayari)
 echo      0  Cikis
 echo.
-choice /c 1234567890G /n /m "   Seciminiz (bir rakam veya G tuslayin): "
+choice /c 1234567890GU /n /m "   Seciminiz (bir rakam, G veya U tuslayin): "
 set "SECIM=%errorlevel%"
 if "%SECIM%"=="10" exit /b 0
 if "%SECIM%"=="11" goto :guncelle
+if "%SECIM%"=="12" call :kurulu && powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\uzaktan_yonetim.ps1"
 if "%SECIM%"=="1" call "scripts\kurulum.bat"
 if "%SECIM%"=="2" call :kurulu && call "scripts\baslat.bat"
 if "%SECIM%"=="3" call :kurulu && call "scripts\admin_ac.bat"

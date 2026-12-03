@@ -22,6 +22,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config_store import ConfigError, ConfigStore
 from .kiosk import close_kiosk, is_local
+from .login_guard import LoginGuard
 from .has_stream import HasStream
 from .updater import Updater
 from .pricing import build_preview_rows
@@ -105,7 +106,16 @@ def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> F
     def get_service(request: Request) -> PriceService:
         return request.app.state.service
 
-    def require_admin(credentials: HTTPBasicCredentials = Depends(security)) -> None:
+    # Panel laptoptan (ağdan) açılabildiği için: cihaz başına yanlış şifre denemesi sınırı
+    guard = LoginGuard()
+
+    def require_admin(request: Request, credentials: HTTPBasicCredentials = Depends(security)) -> None:
+        client = request.client.host if request.client else "?"
+        if guard.is_blocked(client):
+            raise HTTPException(
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                f"Çok fazla hatalı şifre denemesi. {guard.block_minutes} dakika sonra tekrar deneyin.",
+            )
         expected = os.getenv("ADMIN_PASSWORD", "").strip()
         if expected in PLACEHOLDER_PASSWORDS:
             raise HTTPException(
@@ -113,9 +123,12 @@ def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> F
                 "Yönetim şifresi belirlenmemiş. 'BURADAN BAŞLA' menüsünden 4 (Şifre değiştir) seçin.",
             )
         if not secrets.compare_digest(credentials.password.encode(), expected.encode()):
+            guard.failure(client)
+            log.warning("Yönetim paneline hatalı şifre denemesi (%s)", client)
             raise HTTPException(
                 status.HTTP_401_UNAUTHORIZED, "Şifre hatalı", headers={"WWW-Authenticate": "Basic"}
             )
+        guard.success(client)
 
     admin = [Depends(require_admin)]
 

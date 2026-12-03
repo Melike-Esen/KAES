@@ -302,7 +302,21 @@
       <tr><td>Şifreyi unuttum</td><td><span class="file">Kuyumcu Menü</span> → <span class="key">4</span>. Eski şifreyi bilmeniz gerekmez; yeni şifre belirlersiniz.</td></tr>
       <tr><td>“Bu siteye ulaşılamıyor” yazıyor</td><td>Program kapalı. <span class="file">Kuyumcu Ekran</span>'a çift tıklayın, 10 saniye bekleyip tekrar deneyin.</td></tr>
     </table>
-    <div class="note">Panel bir web sayfası gibi görünür ama <b>sadece bu bilgisayarda</b> çalışır; internete açık değildir.</div>
+    <div class="note">Panel bir web sayfası gibi görünür ama internete açık değildir. Normalde <b>sadece bu bilgisayardan</b> açılır; isterseniz aşağıdaki gibi dükkândaki laptoptan da açılabilir.</div>
+    <h3>Laptoptan yönetim (TV'ye dokunmadan fiyat ayarı)</h3>
+    <p>Program kasada çalışır, TV sadece fiyat listesini gösterir. Milyem, kâr ve diğer ayarları <b>kendi laptopunuzdan</b> yapabilirsiniz; <span class="btn">Kaydet</span>'e bastığınız anda TV'deki fiyatlar yenilenir. Laptop ile kasa <b>aynı Wi-Fi / modeme</b> bağlı olmalıdır.</p>
+    <ol class="steps">
+      <li><b>Kasada, bir kez:</b> <span class="file">Kuyumcu Menü</span> → <span class="key">U</span> → <span class="key">A</span> (Aç). Windows izin isterse <b>Evet</b> deyin. Ekranda laptopta açılacak adres yazar, örneğin <code>http://192.168.1.104:8000/admin</code>. Not alın.</li>
+      <li><b>Laptopta:</b> tarayıcıyı (Chrome / Edge) açın, adres çubuğuna bu adresi yazın, <span class="key">Enter</span>. Kullanıcı adına herhangi bir şey, şifreye yönetim şifresini yazın.</li>
+      <li>Açılan sayfayı tarayıcıda <b>yer imlerine</b> ekleyin (<span class="key">Ctrl</span>+<span class="key">D</span>); bir dahaki sefere tek tıkla açılır.</li>
+    </ol>
+    <table>
+      <tr><th style="width:40%">Durum</th><th>Ne yapmalı?</th></tr>
+      <tr><td>Laptopta “Bu siteye ulaşılamıyor”</td><td>Laptop aynı Wi-Fi'de mi? Kasa açık mı? Modem yeniden başladıysa adres değişmiş olabilir: kasada <span class="key">U</span> → <span class="key">A</span> ile yeni adrese bakın.</td></tr>
+      <tr><td>“Çok fazla hatalı şifre denemesi”</td><td>Güvenlik için o cihaz 10 dakika bekletilir. 10 dakika sonra doğru şifreyle tekrar deneyin.</td></tr>
+      <tr><td>Laptoptan girilmesin istiyorum</td><td>Kasada <span class="file">Kuyumcu Menü</span> → <span class="key">U</span> → <span class="key">K</span> (Kapat).</td></tr>
+    </table>
+    <div class="danger"><b>Güvenlik:</b> Bu açıkken dükkânın Wi-Fi'sine bağlanan herkes giriş sayfasını görebilir; bu yüzden yönetim şifresi <b>güçlü</b> olsun ve kimseyle paylaşılmasın. Müşterilere Wi-Fi veriyorsanız mümkünse modemin <b>misafir ağı</b>nı kullandırın. Panel internetten açılamaz, sadece dükkânın kendi ağından.</div>
   </section>
 
   <!-- 7 -->
@@ -537,6 +551,7 @@
       <tr><td><span class="key">8</span></td><td>Kılavuzu aç</td><td>Bu kılavuz.</td></tr>
       <tr><td><span class="key">9</span></td><td>Kapat</td><td>Fiyat ekranını ve programı tamamen kapatır.</td></tr>
       <tr><td><span class="key">G</span></td><td>Güncelleme yükle</td><td>Masaüstündeki “Kuyumcu Güncelle” ile aynı (<a href="#guncelleme">bölüm 14</a>).</td></tr>
+      <tr><td><span class="key">U</span></td><td>Laptoptan yönetim</td><td>Dükkândaki laptoptan fiyat ayarı yapılabilsin diye açar (A) veya kapatır (K); laptopta açılacak adresi gösterir (<a href="#giris">bölüm 6</a>).</td></tr>
       <tr><td><span class="key">0</span></td><td>Çıkış</td><td>Menüyü kapatır.</td></tr>
     </table>
   </section>

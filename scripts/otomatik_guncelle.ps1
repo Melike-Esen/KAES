@@ -1,5 +1,5 @@
-﻿# Otomatik güncelleme (gizli pencerede çalışır). Sunucu GitHub'da yeni sürüm bulunca başlatır:
-#   -Url   : güncelleme zip'inin GitHub Release adresi
+﻿# Otomatik güncelleme (gizli pencerede çalışır). Sunucu GitHub'daki deploy dalında yeni sürüm bulunca başlatır:
+#   -Url   : dalın zip adresi (api.github.com/.../zipball/<dal>) veya bir Release zip adresi
 #   -Surum : beklenen sürüm (zip içindeki VERSION ile aynı olmalı)
 #   -Hedef : kurulu programın klasörü
 # Her adım logs\otomatik_guncelleme.log dosyasına yazılır. Hata olursa ekran yeniden açılır.
@@ -24,7 +24,7 @@ catch { Log "Başka bir güncelleme sürüyor; bu deneme atlandı."; exit 0 }
 
 $calisma = Join-Path $env:TEMP "KuyumcuOtomatik-$Surum"
 try {
-    if ($Url -notmatch '^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/') {
+    if ($Url -notmatch '^https://(api\.github\.com/repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/zipball/|github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/download/)') {
         throw "Güvenilmeyen indirme adresi: $Url"
     }
     Log "Yeni sürüm bulundu: $Surum. İndiriliyor: $Url"
@@ -38,7 +38,12 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $acik = Join-Path $calisma "acik"
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $acik)
-    $kaynak = Join-Path $acik "KuyumcuEkran"
+    # Release zip'inde klasör "KuyumcuEkran", dal zip'inde "<kullanıcı>-<depo>-<kod>" olur: programı içereni bul
+    $kaynak = Get-ChildItem -LiteralPath $acik -Directory | Where-Object {
+        (Test-Path -LiteralPath (Join-Path $_.FullName "VERSION")) -and
+        (Test-Path -LiteralPath (Join-Path $_.FullName "backend\app\main.py"))
+    } | Select-Object -First 1 -ExpandProperty FullName
+    if (-not $kaynak) { throw "İndirilen zip'te program dosyaları bulunamadı" }
     $paketSurum = (Get-Content -LiteralPath (Join-Path $kaynak "VERSION") -Raw).Trim()
     if ($paketSurum -ne $Surum) { throw "Paketteki sürüm ($paketSurum) beklenen sürümle ($Surum) aynı değil" }
     Get-ChildItem -LiteralPath $kaynak -Recurse -File | Unblock-File -ErrorAction SilentlyContinue
@@ -53,6 +58,7 @@ try {
     Log "Güncelleme tamamlandı: $Surum"
 } catch {
     Log "HATA: $($_.Exception.Message)"
+    Log "   (satır $($_.InvocationInfo.ScriptLineNumber): $($_.InvocationInfo.Line.Trim()))"
 } finally {
     if (-not $Kontrol -and -not (Ekran-Acik)) {
         Log "Sunucu kapalı kaldı; ekran yeniden açılıyor."

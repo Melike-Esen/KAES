@@ -1,12 +1,12 @@
-"""Otomatik güncelleme: GitHub Releases'taki son sürümü kontrol eder, yeniyse kendini günceller.
+"""Otomatik güncelleme: GitHub'daki DEPLOY dalını izler.
 
-Akış: belirli aralıklarla https://api.github.com/repos/<repo>/releases/latest okunur. Etiket (vX.Y.Z)
-kurulu sürümden yeniyse ve sürümde "KuyumcuEkran-Guncelleme-X.Y.Z.zip" varsa, gizli bir PowerShell
-işlemi (scripts/otomatik_guncelle.ps1) başlatılır. O işlem zip'i indirir, doğrular ve mevcut
-güncelleyiciyi sessiz modda çalıştırır (yedek alır, ayarları korur, ekranı yeniden açar).
+Akış: belirli aralıklarla dalın VERSION dosyası okunur (GitHub API). Kurulu sürümden büyükse dalın
+zip'i (https://api.github.com/repos/<repo>/zipball/<dal>) gizli bir PowerShell işlemiyle
+(scripts/otomatik_guncelle.ps1) indirilir, içindeki VERSION doğrulanır ve mevcut güncelleyici sessiz
+modda çalışır (yedek alır, ayarları korur, ekranı yeniden açar).
 
-Güvenlik: yalnızca ayarlardaki deponun Release adresinden indirilir. Aynı sürüm için başarısız bir
-denemeden sonra RETRY_HOURS saat beklenir; ekran sürekli kapanıp açılmaz.
+Sürüm numarası artmadan dala gönderilen değişiklikler müşteriye GİTMEZ (gereksiz yeniden başlatma olmaz).
+Aynı sürüm için başarısız bir denemeden sonra RETRY_HOURS saat beklenir; ekran sürekli kapanıp açılmaz.
 """
 
 from __future__ import annotations
@@ -22,14 +22,13 @@ import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable, Mapping, Optional
+from typing import Any, Callable, Optional
 
 import httpx
 
 log = logging.getLogger("kuyumcu")
 
 RETRY_HOURS = 6
-UPDATE_ASSET = re.compile(r"^KuyumcuEkran-Guncelleme-(\d+\.\d+(?:\.\d+)?)\.zip$")
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "otomatik_guncelle.ps1"
 
 
@@ -47,23 +46,13 @@ def parse_version(text: str) -> Optional[tuple[int, int, int]]:
     return int(major), int(minor), int(patch or 0)
 
 
-def find_update(release: Any, current: str, repo: str) -> Optional[UpdateInfo]:
-    """Son sürüm kuruludan yeniyse ve güvenli bir güncelleme zip'i varsa onu döndürür."""
-    if not isinstance(release, Mapping) or release.get("draft") or release.get("prerelease"):
-        return None
-    tag = str(release.get("tag_name", ""))
-    latest, installed = parse_version(tag), parse_version(current)
+def branch_update(version_text: str, current: str, repo: str, branch: str) -> Optional[UpdateInfo]:
+    """Daldaki VERSION kuruludan büyükse dalın zip adresini döndürür."""
+    latest, installed = parse_version(version_text), parse_version(current)
     if latest is None or installed is None or latest <= installed:
         return None
-    prefix = f"https://github.com/{repo}/releases/download/{tag}/"
-    for asset in release.get("assets") or []:
-        if not isinstance(asset, Mapping):
-            continue
-        name, url = str(asset.get("name", "")), str(asset.get("browser_download_url", ""))
-        match = UPDATE_ASSET.match(name)
-        if match and parse_version(match.group(1)) == latest and url.startswith(prefix):
-            return UpdateInfo(version=".".join(map(str, latest)), url=url)
-    return None
+    return UpdateInfo(version=".".join(map(str, latest)),
+                      url=f"https://api.github.com/repos/{repo}/zipball/{branch}")
 
 
 def launch_windows(info: UpdateInfo) -> None:
@@ -99,17 +88,18 @@ class Updater:
         self._launch = launcher
         self._now = now
 
-    async def check(self, repo: str) -> str:
+    async def check(self, repo: str, branch: str) -> str:
         """Sonuç: 'up_to_date', 'launched', 'waiting' (yakın zamanda denendi) veya 'error'."""
         try:
             res = await self._client.get(
-                f"https://api.github.com/repos/{repo}/releases/latest",
-                headers={"Accept": "application/vnd.github+json", "User-Agent": "KuyumcuEkran-Updater"},
+                f"https://api.github.com/repos/{repo}/contents/VERSION",
+                params={"ref": branch},
+                headers={"Accept": "application/vnd.github.raw", "User-Agent": "KuyumcuEkran-Updater"},
                 timeout=15,
             )
             res.raise_for_status()
-            info = find_update(res.json(), self._current, repo)
-        except (httpx.HTTPError, ValueError) as exc:
+            info = branch_update(res.text, self._current, repo, branch)
+        except httpx.HTTPError as exc:
             log.warning("Güncelleme kontrolü yapılamadı: %s", exc)
             return "error"
         if info is None:

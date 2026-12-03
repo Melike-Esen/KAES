@@ -78,13 +78,13 @@ copy .env.example .env          &:: ADMIN_PASSWORD değerini değiştirin
 
 ### Otomatik güncelleme
 
-Kurulu program (1.7.0+) `update_check_minutes` dakikada bir (varsayılan 15) GitHub'daki son Release'e bakar
-(`https://api.github.com/repos/<update_repo>/releases/latest`). Etiket kurulu sürümden yeniyse ve Release'te
-`KuyumcuEkran-Guncelleme-X.Y.Z.zip` varsa `scripts/otomatik_guncelle.ps1` gizli olarak başlatılır: zip yalnızca
-o deponun Release adresinden indirilir, içindeki `VERSION` doğrulanır ve `scripts/guncelle.ps1 -Sessiz` çalışır
-(yedek → kopyalama → bileşenler → ekranı yeniden açma). Kayıt: `logs/otomatik_guncelleme.log`.
+Kurulu program (1.7.1+) `update_check_minutes` dakikada bir (varsayılan 15) GitHub'daki **`deploy`** dalının
+`VERSION` dosyasını okur (`api.github.com/repos/<update_repo>/contents/VERSION?ref=<update_branch>`). Kurulu sürümden
+büyükse dalın zip'i (`.../zipball/<update_branch>`) `scripts/otomatik_guncelle.ps1` ile gizli olarak indirilir,
+içindeki `VERSION` doğrulanır ve `scripts/guncelle.ps1 -Sessiz` çalışır (yedek → kopyalama → bileşenler → ekranı
+yeniden açma). Kayıt: `logs/otomatik_guncelleme.log`. (1.7.0 Releases'ı izliyordu; 1.7.1 Release'iyle geçiş yapar.)
 
-- Sadece **yayınlanmış Release** müşteriye gider; `develop`'a yapılan işler gitmez. Taslak ve ön sürümler atlanır.
+- Sadece `deploy` dalı müşteriye gider; `develop`/`main`'deki işler gitmez.
 - Başarısız bir sürüm 6 saat tekrar denenmez (`logs/otomatik_guncelleme.json`); hata olursa ekran yeniden açılır.
 - Program klasöründe `.git` varsa (geliştirme kopyası) otomatik güncelleme çalışmaz.
 - Kapatmak için `config/settings.json` → `"auto_update": false`.
@@ -105,9 +105,10 @@ o deponun Release adresinden indirilir, içindeki `VERSION` doğrulanır ve `scr
 
 | Dal / etiket | İçerik |
 |---|---|
-| `main` | **Müşteride çalışan son sürüm.** Sadece güncelleme paketi çıkarılınca değişir. |
+| `deploy` | **Müşteride çalışan sürüm.** Kurulu programlar bu dalı izler; buradaki `VERSION` artınca kendini günceller. |
+| `main` | Son kararlı hâl (sürüm birleştirmeleri). `deploy` buradan ileri alınır. |
 | `develop` | Geliştirme. Yeni özellikler ve düzeltmeler önce buraya gelir. |
-| `vX.Y.Z` etiketleri | Müşteriye gönderilmiş her sürüm (ör. `v1.6.0`). |
+| `vX.Y.Z` etiketleri / Releases | Her sürüm; Releases'ta ilk kurulum için `KuyumcuEkran.zip` ve elle güncelleme zip'i. |
 
 Kurulum ve güncelleme zip'leri depoya girmez; `scripts/paket_olustur.py` ile üretilip ayrı dağıtılır.
 
@@ -121,7 +122,13 @@ git checkout main
 git merge --no-ff develop -m "release: vX.Y.Z"
 git tag vX.Y.Z
 git push origin main develop --tags
+:: müşteriye gönder (kurulu programlar en geç 15 dk içinde kendini günceller):
+git push origin main:deploy
+:: Release (ilk kurulum zip'i için):
+gh release create vX.Y.Z ..\KuyumcuEkran.zip ..\KuyumcuEkran-Guncelleme-X.Y.Z.zip --title "Sürüm X.Y.Z"
 ```
+
+> `VERSION` artırılmadan `deploy`'a gönderilen değişiklik müşteriye gitmez.
 
 ## Proje yapısı
 
@@ -173,7 +180,7 @@ Yanıtlar `{"success", "data", "error"}` zarfıyla döner.
 | `flash_seconds` | `2.5` | Fiyat değişince renkli yanıp sönme süresi |
 | `socket` | Haremaltın | Canlı yayın adresi ve olay adı |
 | `auto_update` / `update_check_minutes` | `true` / `15` | GitHub Releases'tan otomatik güncelleme |
-| `update_repo` | `Melike-Esen/KAES` | Güncellemelerin alındığı depo |
+| `update_repo` / `update_branch` | `Melike-Esen/KAES` / `deploy` | Güncellemelerin alındığı depo ve dal |
 | `endpoints` | boş | Yedek HTTP kaynakları |
 
 Panelden değişen ayarlar bu dosyaya yazılır; diğer alanlar korunur.

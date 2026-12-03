@@ -1,3 +1,8 @@
+Sürüm 1.7.1
+ - Otomatik güncelleme artık GitHub'daki 'deploy' dalını izler: yeni sürüm oraya gönderilince
+   program en geç 15 dakika içinde kendini günceller.
+ - Otomatik güncelleme kaydına hata satırı da yazılır (destek için).
+
 Sürüm 1.7.0
  - OTOMATİK GÜNCELLEME: program yeni sürüm çıkınca kendini günceller (15 dakikada bir kontrol).
    Önce yedek alır, ayarlarınızı korur, ekranı yeniden açar. Artık dosya göndermeye gerek yok.

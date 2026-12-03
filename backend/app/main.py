@@ -49,7 +49,7 @@ def ok(data: Any) -> dict[str, Any]:
 
 
 async def _update_loop(service: PriceService, client: httpx.AsyncClient) -> None:
-    """GitHub'daki yeni sürümü belirli aralıklarla kontrol eder; yeniyse otomatik güncellemeyi başlatır.
+    """GitHub'daki deploy dalını belirli aralıklarla kontrol eder; sürüm artmışsa otomatik güncellemeyi başlatır.
     Geliştirme bilgisayarında (.git klasörü varsa) çalışmaz: çalışma kopyasının üzerine yazmasın."""
     if (ROOT / ".git").exists() or sys.platform != "win32":
         log.info("Otomatik güncelleme bu bilgisayarda kapalı (geliştirme kopyası veya Windows değil)")
@@ -60,7 +60,7 @@ async def _update_loop(service: PriceService, client: httpx.AsyncClient) -> None
         settings = service.state.settings
         if settings.auto_update and not service.is_mock():
             try:
-                await updater.check(settings.update_repo)
+                await updater.check(settings.update_repo, settings.update_branch)
             except Exception:
                 log.exception("Güncelleme kontrolünde beklenmeyen hata")
         await asyncio.sleep(settings.update_check_minutes * 60)

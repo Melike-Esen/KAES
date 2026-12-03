@@ -88,6 +88,28 @@ copy .env.example .env          &:: ADMIN_PASSWORD değerini değiştirin
 - Güncelleme paketi ayrıca `config/products.json` ve `config/settings.json` dosyalarını içermez; müşterinin ayarları korunur.
   Güncelleyici (`scripts/guncelle.ps1`) önce yedek alır.
 
+## Dallar ve sürüm akışı
+
+| Dal / etiket | İçerik |
+|---|---|
+| `main` | **Müşteride çalışan son sürüm.** Sadece güncelleme paketi çıkarılınca değişir. |
+| `develop` | Geliştirme. Yeni özellikler ve düzeltmeler önce buraya gelir. |
+| `vX.Y.Z` etiketleri | Müşteriye gönderilmiş her sürüm (ör. `v1.6.0`). |
+
+Kurulum ve güncelleme zip'leri depoya girmez; `scripts/paket_olustur.py` ile üretilip ayrı dağıtılır.
+
+**Yeni sürüm çıkarma:**
+
+```bat
+git checkout develop
+:: ... değişiklikler, testler (pytest) ...
+:: VERSION ve YENILIKLER.txt güncellenir, kılavuz ve paketler üretilir
+git checkout main
+git merge --no-ff develop -m "release: vX.Y.Z"
+git tag vX.Y.Z
+git push origin main develop --tags
+```
+
 ## Proje yapısı
 
 ```

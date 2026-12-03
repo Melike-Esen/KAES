@@ -97,10 +97,11 @@
     const price = el("span", "price");
     const valueWrap = el("span", "fit");
     valueWrap.appendChild(el("span", "value", priceText(row)));
-    price.append(valueWrap, el("span", "arrow", "▲"));
+    price.append(valueWrap);
     price.classList.toggle("missing", priceText(row) === "—");
 
-    pill.append(name, el("span", "divider"), price);
+    // Son değişimin yönü: artınca yeşil ▲, düşünce kırmızı ▼ (bir sonraki değişime kadar kalır)
+    pill.append(name, el("span", "trend"), el("span", "divider"), price);
     return pill;
   }
 
@@ -110,7 +111,8 @@
     price.querySelector(".value").textContent = priceText(row);
     price.classList.toggle("missing", priceText(row) === "—");
     if (!direction) return;
-    price.querySelector(".arrow").textContent = direction === "down" ? "▼" : "▲";
+    pill.dataset.trend = direction;
+    pill.querySelector(".trend").textContent = direction === "down" ? "▼" : "▲";
     clearTimeout(pill._flashTimer);
     pill.classList.remove("up", "down", "enter");
     void pill.offsetWidth; // animasyonu baştan başlat
@@ -149,19 +151,20 @@
   window.addEventListener("resize", fitAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 
-  /** Alttaki "Güncelleme … · Haremaltın": sığmazsa yavaşça sağa-sola kayar, sığarsa sabit durur. */
+  /** Alttaki "Güncelleme … · Haremaltın": hareket etmez; sığmazsa yazı biraz küçülür. */
   const footerTextEl = updateEl.querySelector(".mq");
   function setFooterText(text) {
     if (footerTextEl.textContent !== text) footerTextEl.textContent = text;
     fitFooter();
   }
   function fitFooter() {
-    const overflow = footerTextEl.scrollWidth - updateEl.clientWidth;
-    const scroll = overflow > 1;
-    updateEl.classList.toggle("scroll", scroll);
-    if (scroll) {
-      updateEl.style.setProperty("--mq-dist", Math.ceil(overflow) + "px");
-      updateEl.style.setProperty("--mq-time", Math.max(4, overflow / 25).toFixed(1) + "s");
+    updateEl.style.fontSize = "";
+    const base = parseFloat(getComputedStyle(updateEl).fontSize);
+    const min = window.innerHeight * 0.009;      // en küçük ~0.9vh
+    let size = base;
+    while (footerTextEl.scrollWidth > updateEl.clientWidth + 1 && size > min) {
+      size -= 0.5;
+      updateEl.style.fontSize = size + "px";
     }
   }
   window.addEventListener("resize", fitFooter);

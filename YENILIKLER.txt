@@ -1,3 +1,7 @@
+Sürüm 1.8.2
+ - TV: fiyat artınca ürün adının yanında yeşil ▲, düşünce kırmızı ▼; ok bir sonraki değişime kadar kalır.
+ - TV: alttaki "Güncelleme ... Haremaltın" yazısı artık hareket etmez; daha küçük, sığmazsa biraz küçülür.
+
 Sürüm 1.8.1
  - Laptoptan yönetim için SABİT adres: http://kuyumcu-kasa:8000/admin (modem yeniden başlasa da değişmez).
    Kasada U -> A: bilgisayarın adı uygun değilse KUYUMCU-KASA yapmayı önerir (yeniden başlatınca geçerli).

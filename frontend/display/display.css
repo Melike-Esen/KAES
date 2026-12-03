@@ -279,10 +279,10 @@ body {
   flex: 1 1 0;
   min-height: 0;
   display: grid;
-  grid-template-columns: 5.8vh minmax(0, 1fr) 1px 16.6vh;
+  grid-template-columns: minmax(0, 1fr) 1px 16.6vh;
   align-items: center;
   column-gap: 1.2vh;
-  padding: 0 2.6vh 0 1.2vh;
+  padding: 0 2.6vh 0 2.4vh;
   background: linear-gradient(90deg, #ffffff 0%, var(--silver-1) 40%, var(--silver-2) 100%);
 }
 .pill > * { position: relative; z-index: 2; }
@@ -340,17 +340,6 @@ body {
   color: #fff;
 }
 
-/* Gerçek altın fotoğrafından kesilmiş yuvarlak madalyon */
-.medal {
-  display: block;
-  width: min(4.1vh, calc(var(--rh, 100vh) * 0.78));
-  height: min(4.1vh, calc(var(--rh, 100vh) * 0.78));
-  justify-self: center;
-  border-radius: 50%;
-  border: 0.18vh solid #d9ac4f;
-  box-shadow: 0 0 0 0.12vh rgba(255, 244, 200, 0.9) inset, 0 0.35vh 0.8vh rgba(80, 55, 10, 0.35);
-}
-.head .medal { width: 4.4vh; height: 4.4vh; box-shadow: 0 0.3vh 0.8vh rgba(0, 0, 0, 0.45); }
 .icon.small { flex: 0 0 auto; width: 2.8vh; height: 2.8vh; margin-right: 0.9vh; }
 
 .label {
@@ -460,9 +449,22 @@ body {
 .footer .right { display: flex; justify-content: flex-end; align-items: center; gap: 1.4vh; }
 #clock { font-weight: 600; color: var(--gold-light); }
 
-.status { display: inline-flex; align-items: center; gap: 0.8vh; font-weight: 700; letter-spacing: 0.15vh; }
-.status i { width: 1vh; height: 1vh; border-radius: 50%; display: inline-block; }
-.status.online { color: #6fe0a0; }
+/* Durum: büyük ve belirgin (CANLI / KAPALI / BAĞLANTI YOK) */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 1vh;
+  padding: 0.4vh 1.3vh;
+  border-radius: 999px;
+  border: 0.2vh solid currentColor;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 2.1vh;
+  font-weight: 800;
+  letter-spacing: 0.22vh;
+  line-height: 1;
+}
+.status i { width: 1.5vh; height: 1.5vh; border-radius: 50%; display: inline-block; }
+.status.online { color: #6fe0a0; background: rgba(111, 224, 160, 0.14); box-shadow: 0 0 1.4vh rgba(111, 224, 160, 0.35); }
 .status.online i { background: #6fe0a0; animation: live 1.8s ease-in-out infinite; }
 .status.offline { color: #ff8a80; }
 .status.offline i { background: #ff8a80; }
@@ -566,3 +568,20 @@ body.closed-logo-mode .alert { display: none !important; }
   font-weight: 700;
 }
 .closed-logo-open:empty { display: none; }
+
+/* Sol üst: dükkân sahibi için has alış/satış — şeffaf, küçük, göze batmaz */
+.has-live {
+  position: absolute;
+  top: 1.1vh;
+  left: 1.6vh;
+  z-index: 3;
+  font-size: 1.45vh;
+  font-weight: 600;
+  letter-spacing: 0.06vh;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.has-live b { font-weight: 700; color: rgba(255, 255, 255, 0.72); }
+.has-live[hidden] { display: none; }

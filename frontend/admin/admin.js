@@ -22,10 +22,7 @@
   let codes = [];
   /** @type {string[]} öneri olarak gösterilen ürün adları (settings.json); serbest ad da yazılabilir */
   let suggestedLabels = [];
-  /** @type {string[]} ürünlere atanabilecek ikon dosyaları */
-  let iconFiles = [];
   let maxProducts = 16;
-  const PHOTO_DIR = "/assets/photos/";
   const MAX_LABEL = 28;
   let dirty = false;
   let previewTimer = null;
@@ -203,22 +200,6 @@
     return node;
   }
 
-  /** İkon seçimi + küçük önizleme ("Otomatik" = ada göre varsayılan). */
-  function iconPicker(index, current) {
-    const wrap = el("span", "icon-pick");
-    const thumb = el("img", "icon-thumb");
-    thumb.alt = "";
-    if (current) thumb.src = PHOTO_DIR + current;
-    const opts = [{ value: "", text: "Otomatik" }].concat(
-      iconFiles.map((f) => ({ value: f, text: f.replace(/\.png$/, "") })));
-    const sel = select("icon-sel", opts, current || "", (v) => {
-      update(index, { icon: v || null });
-      if (v) thumb.src = PHOTO_DIR + v;
-    });
-    wrap.append(thumb, sel);
-    return wrap;
-  }
-
   function renderSuggestions() {
     const list = document.getElementById("label-suggestions");
     list.replaceChildren(...suggestedLabels.map((name) => {
@@ -337,7 +318,6 @@
     tr.append(
       cell(order),
       cell(labelInput(i, p.label)),
-      cell(iconPicker(i, p.icon)),
       cell(source),
       cell(input("number", p.milyem, milyemHandler(i, tr), { step: "0.001", min: "0", placeholder: "—", className: "milyem",
         title: "Boş: Haremaltın fiyatı. Dolu: Gram has × milyem (örn. 1,64)" })),
@@ -376,8 +356,6 @@
   }
 
   function showResult(tr, row, index) {
-    const thumb = tr.querySelector(".icon-thumb");
-    if (thumb && row.icon && !thumb.getAttribute("src")?.endsWith(row.icon)) thumb.src = PHOTO_DIR + row.icon;
     tr.querySelector(".raw").textContent = fmtNum(row.raw);
     const resCell = tr.querySelector(".result");
     resCell.querySelector(".value").textContent = fmtNum(row.price);
@@ -463,16 +441,14 @@
 
   async function loadAll() {
     try {
-      const [productData, codeData, iconData] = await Promise.all([
+      const [productData, codeData] = await Promise.all([
         api("GET", "/api/admin/products"),
         api("GET", "/api/admin/codes"),
-        api("GET", "/api/admin/icons"),
       ]);
       products = productData.products;
       suggestedLabels = productData.suggested_labels || [];
       maxProducts = productData.max_products || maxProducts;
       codes = codeData;
-      iconFiles = iconData || [];
       renderSuggestions();
       setBadge(productData);
       setDirty(false);

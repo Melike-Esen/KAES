@@ -179,7 +179,7 @@ input.label { width: 196px; font-weight: 700; text-transform: uppercase; }
 .icon-thumb { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d9ac4f; background: #f6ecd4; object-fit: cover; }
 .icon-thumb:not([src]) { visibility: hidden; }
 select.icon-sel { width: 128px; }
-select.code { width: 220px; }
+select.code { width: 280px; }
 input.manual { width: 124px; }
 input.milyem { width: 84px; }
 /* Milyem doluyken kaynak kod fiyatı kullanılmaz: soluk göster */

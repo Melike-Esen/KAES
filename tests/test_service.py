@@ -169,3 +169,16 @@ def test_footer_source_and_time(tmp_path, monkeypatch):
     run(service.tick())
     payload = service.display_payload()
     assert payload["source"] == "Haremaltın" and payload["last_update"] == "2026-11-25T12:00:00+03:00"
+
+
+def test_has_live_follows_every_fetch_even_below_threshold(tmp_path, monkeypatch):
+    service, clock, source = make_service(tmp_path, monkeypatch, WED_NOON, threshold_tl=50)
+    assert service.display_payload()["has_live"] is None        # henüz veri yok
+    run(service.tick())
+    assert service.display_payload()["has_live"] == {"alis": 5970, "satis": 6000}
+    source.has = 6005                                            # eşiğin altında: fiyatlar değişmez
+    clock.advance(minutes=5)
+    run(service.tick())
+    payload = service.display_payload()
+    assert payload["has_live"] == {"alis": 5975, "satis": 6005}  # ama has alış/satış güncel
+    assert payload["last_update"] == "2026-11-25T12:00:00+03:00"

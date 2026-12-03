@@ -292,7 +292,15 @@ class PriceService:
             "price_title": s.settings.price_title,
             "flash_seconds": s.settings.flash_seconds,
             "mock": self.is_mock(),
+            # Sol üstteki küçük has alış/satış: eşikten bağımsız, her çekimdeki canlı değer
+            "has_live": self._has_live(),
         }
+
+    def _has_live(self) -> Optional[dict[str, Optional[float]]]:
+        quote = self.state.quotes.get(self.state.settings.has_code)
+        if quote is None or (quote.alis is None and quote.satis is None):
+            return None
+        return {"alis": quote.alis, "satis": quote.satis}
 
     async def broadcast(self) -> None:
         await self.hub.broadcast(self.display_payload())

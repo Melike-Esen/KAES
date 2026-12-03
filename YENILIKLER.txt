@@ -1,3 +1,10 @@
+Sürüm 1.6.0
+ - TV: ürün adlarının yanındaki resimler kaldırıldı; satırlar daha sade.
+ - TV: sağ alttaki CANLI yazısı daha büyük ve belirgin.
+ - TV: sol üstte küçük ve soluk yazıyla Haremaltın gram has ALIŞ ve SATIŞ fiyatı
+   (dükkân sahibinin anlık hesabı için; her fiyat çekiminde yenilenir).
+ - Yönetim paneli: artık kullanılmayan İkon sütunu kaldırıldı.
+
 Sürüm 1.5.0
  - Milyem: Fiyat Yönetimi'nde her ürüne "Milyem" kutusu eklendi. Doldurulursa fiyat
    Haremaltın'ın milyemi yerine sizin milyeminizle hesaplanır: gram has × milyem (ör. 1,64).

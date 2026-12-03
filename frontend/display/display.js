@@ -21,8 +21,6 @@
   const STALE_MS = 30000;        // sunucudan bu kadar süre mesaj gelmezse kopuk say
   const ALERT_AFTER_MS = 20000;  // kısa kesintilerde uyarı göstermemek için bekleme
 
-  const PHOTO_DIR = "/assets/photos/";
-  const DEFAULT_ICON = "coin.png"; // ikon sunucudan gelir (ürüne seçilen ya da ada göre varsayılan)
 
   const numberFormat = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
   const dateFormat = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
@@ -64,17 +62,22 @@
     return node;
   }
 
-  function icon(row) {
-    const img = el("img", "medal");
-    img.src = PHOTO_DIR + (row.icon || DEFAULT_ICON);
-    img.alt = "";
-    img.addEventListener("error", () => { img.src = PHOTO_DIR + DEFAULT_ICON; }, { once: true });
-    return img;
+  /** Satırı yeniden kurmayı gerektiren bilgi: ürün adı. */
+  function rowKey(row) {
+    return row.label;
   }
 
-  /** Satırı yeniden kurmayı gerektiren bilgiler: ad ve ikon. */
-  function rowKey(row) {
-    return row.label + "|" + (row.icon || "");
+  /** Sol üstteki has alış/satış (müşteri için değil, dükkân sahibinin anlık hesabı için). */
+  const hasLiveEl = document.getElementById("has-live");
+  const hasAlisEl = document.getElementById("has-alis");
+  const hasSatisEl = document.getElementById("has-satis");
+  const hasFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function showHasLive(has) {
+    const fmt = (v) => (typeof v === "number" ? hasFormat.format(v) : "—");
+    hasLiveEl.hidden = !has;
+    if (!has) return;
+    hasAlisEl.textContent = fmt(has.alis);
+    hasSatisEl.textContent = fmt(has.satis);
   }
 
   function priceText(row) {
@@ -97,7 +100,7 @@
     price.append(valueWrap, el("span", "arrow", "▲"));
     price.classList.toggle("missing", priceText(row) === "—");
 
-    pill.append(icon(row), name, el("span", "divider"), price);
+    pill.append(name, el("span", "divider"), price);
     return pill;
   }
 
@@ -171,6 +174,7 @@
     updateEl.textContent = "Güncelleme " + formatTime(payload.last_update).slice(0, 5) +
       "  ·  " + (payload.source || "Haremaltın");
     mockEl.hidden = !payload.mock;
+    showHasLive(payload.has_live);
     serverOnline = Boolean(payload.online);
     showClosed(Boolean(payload.closed), payload.closed_display, payload.next_open);
     updateStatus();

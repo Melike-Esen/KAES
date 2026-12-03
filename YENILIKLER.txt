@@ -1,3 +1,8 @@
+Sürüm 1.8.1
+ - Laptoptan yönetim için SABİT adres: http://kuyumcu-kasa:8000/admin (modem yeniden başlasa da değişmez).
+   Kasada U -> A: bilgisayarın adı uygun değilse KUYUMCU-KASA yapmayı önerir (yeniden başlatınca geçerli).
+   Yedek olarak IP adresi de gösterilir.
+
 Sürüm 1.8.0
  - LAPTOPTAN YÖNETİM: milyem, kâr ve diğer ayarlar dükkândaki laptoptan yapılabilir; Kaydet'e basınca
    TV'deki fiyatlar anında yenilenir. Kasada bir kez: Kuyumcu Menü -> U -> A. Laptop aynı Wi-Fi'de olmalı.

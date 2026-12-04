@@ -35,6 +35,8 @@
   let offlineSince = null;
   let lastUpdateIso = null;
   let closedNow = false;
+  let closedLogoOnly = false;  // kapalı saatte "sadece logo" seçiliyse
+  let welcomeNow = false;      // canlı veri yokken fiyatlar yerine "Hoş geldiniz" ekranı
 
   // Monogram dosyası yoksa sadece yazılar kalsın
   logoImg.addEventListener("error", () => { logoImg.hidden = true; });
@@ -221,10 +223,17 @@
     const banner = closed && mode === "prices_banner";
     closedBannerEl.hidden = !banner;
     document.body.classList.toggle("closed-banner-mode", banner);
-    const logoOnly = closed && mode === "logo";
-    closedLogoEl.hidden = !logoOnly;
-    document.body.classList.toggle("closed-logo-mode", logoOnly);
+    closedLogoOnly = closed && mode === "logo";
+    applyLogoScreen();
     document.body.classList.toggle("is-closed", closed);
+  }
+
+  /** Ortadaki büyük logo ekranı: kapalı saatte (açılış saatiyle) veya canlı veri yokken (Hoş geldiniz). */
+  function applyLogoScreen() {
+    const show = closedLogoOnly || welcomeNow;
+    closedLogoEl.hidden = !show;
+    document.body.classList.toggle("closed-logo-mode", show);
+    document.body.classList.toggle("welcome-mode", welcomeNow && !closedLogoOnly);
   }
 
   function updateStatus() {
@@ -232,6 +241,11 @@
     const connected = socketOpen && fresh;
     // Kapalıyken veri bilerek çekilmez: "bağlantı yok" değil "KAPALI" gösterilir
     const online = connected && (serverOnline || closedNow);
+    // Canlı veri yoksa eski fiyatlar gösterilmez: o an karşılama ekranına geçilir, veri gelince fiyatlar döner
+    if (welcomeNow !== !online) {
+      welcomeNow = !online;
+      applyLogoScreen();
+    }
     statusEl.className = "status " + (!online ? "offline" : closedNow ? "closed" : "online");
     statusEl.querySelector("b").textContent = !online ? "BAĞLANTI YOK" : closedNow ? "KAPALI" : "CANLI";
     fitFooter(); // durum yazısının genişliği değişince alttaki yazıya kalan yer de değişir
@@ -294,13 +308,16 @@
     ws.onerror = function () { ws.close(); };
   }
 
-  // ESC: tam ekran (kiosk) penceresini kapat
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape") return;
+  // ESC veya ekrana çift tıklama: tam ekran (kiosk) penceresini kapat
+  function closeKiosk() {
     fetch("/api/kiosk/close", { method: "POST" }).catch(function (err) {
       console.error("Ekran kapatılamadı", err);
     });
+  }
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeKiosk();
   });
+  document.addEventListener("dblclick", closeKiosk);
 
   // Tuş dizisi testi
   (function () {

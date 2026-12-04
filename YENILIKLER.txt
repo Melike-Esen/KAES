@@ -1,3 +1,8 @@
+Sürüm 1.8.6
+ - TV: canlı fiyat alınamadığı anda fiyatlar yerine "Kamil Esen Kuyumculuk - Hoş geldiniz" ekranı çıkar;
+   bağlantı gelince fiyatlar kendiliğinden geri gelir.
+ - TV: ekrana fareyle çift tıklayınca fiyat ekranı kapanır (ESC gibi).
+
 Sürüm 1.8.5
  - Laptop: "Fiyat Yönetimi" simgesi (laptop klasöründeki LAPTOPA KUR). Kasayı ağda kendisi bulur;
    modem yeniden başlayıp kasanın IP adresi değişse bile adres yazmadan açılır.

@@ -568,6 +568,11 @@ body.closed-logo-mode .alert { display: none !important; }
   font-weight: 700;
 }
 .closed-logo-open:empty { display: none; }
+/* Canlı veri yokken: aynı logo ekranı, açılış saati yerine "Hoş geldiniz"; "bağlantı yok" yazısı müşteriye gösterilmez */
+.closed-logo-welcome { display: none; margin-top: 3vh; font-size: 4.6vh; font-weight: 700; letter-spacing: 0.3vh; color: #8a6420; }
+body.welcome-mode .closed-logo-welcome { display: block; }
+body.welcome-mode .closed-logo-open { display: none; }
+body.welcome-mode .status { visibility: hidden; }
 
 /* Sol üst: dükkân sahibi için has alış/satış — şeffaf, küçük, göze batmaz */
 .has-live {

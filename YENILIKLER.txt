@@ -1,3 +1,9 @@
+Sürüm 1.8.5
+ - Laptop: "Fiyat Yönetimi" simgesi (laptop klasöründeki LAPTOPA KUR). Kasayı ağda kendisi bulur;
+   modem yeniden başlayıp kasanın IP adresi değişse bile adres yazmadan açılır.
+ - Kasa: U -> A, Windows'un programı gizlice engelleyen güvenlik duvarı kuralını da kaldırır (port kapanması).
+ - TV: program güncellenince ekran kendini yeniler; başlıkta 'ÜRÜN / SATIŞ FİYATI' kayması bir daha olmaz.
+
 Sürüm 1.8.4
  - TV: fiyat okları yeniden SABİT: artınca yeşil ▲, düşünce kırmızı ▼; bir sonraki değişime kadar kalır.
 

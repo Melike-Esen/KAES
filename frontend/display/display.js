@@ -103,7 +103,7 @@
     price.append(valueWrap);
     price.classList.toggle("missing", priceText(row) === "—");
 
-    // Son değişimin yönü: artınca yeşil ▲, düşünce kırmızı ▼ (bir sonraki değişime kadar kalır)
+    // Ürün ile fiyat arası boş sütun (eski ok yeri)
     pill.append(name, el("span", "trend"), el("span", "divider"), price);
     return pill;
   }
@@ -114,8 +114,6 @@
     price.querySelector(".value").textContent = priceText(row);
     price.classList.toggle("missing", priceText(row) === "—");
     if (!direction) return;
-    pill.dataset.trend = direction;
-    pill.querySelector(".trend").textContent = direction === "down" ? "▼" : "▲";
     clearTimeout(pill._flashTimer);
     pill.classList.remove("up", "down", "enter");
     void pill.offsetWidth; // animasyonu baştan başlat

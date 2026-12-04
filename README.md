@@ -195,6 +195,8 @@ Yayının biçimi değişirse ekranda "bağlantı yok" uyarısı çıkar ve son 
 
 - Yönetim şifresi yalnızca yerel `.env` dosyasındadır; depoya ve paketlere girmez.
 - Sunucu varsayılan olarak yalnızca `127.0.0.1` adresini dinler.
+- **Laptop kısayolu:** `laptop/LAPTOPA KUR.bat` laptopa *Fiyat Yönetimi* simgesi koyar; `laptop/fiyat_yonetimi.ps1`
+  yerel /24 ağı tarayıp `/api/health` imzasıyla kasayı bulur, panelini açar (IP değişse de çalışır).
 - **Laptoptan yönetim:** menü → `U` (`scripts/uzaktan_yonetim.ps1`) `HOST=0.0.0.0` yapar ve 8000 portuna yalnızca
   yerel ağdan (`LocalSubnet`) izin veren bir güvenlik duvarı kuralı ekler; `K` ile geri alınır. Bağlantı HTTP olduğundan
   yalnızca dükkânın kendi ağında kullanın.

@@ -42,6 +42,25 @@ def test_display_page_and_assets(client):
     assert client.get("/display/display.css").status_code == 200
 
 
+def test_display_page_is_version_stamped(client):
+    from backend.app.main import VERSION
+
+    page = client.get("/").text
+    assert f'/display/display.css?v={VERSION}"' in page
+    assert f'/display/display.js?v={VERSION}"' in page
+    assert f'<meta name="app-version" content="{VERSION}">' in page
+    assert client.get(f"/display/display.css?v={VERSION}").status_code == 200
+
+
+def test_versioned_display_html_escapes_and_skips_external():
+    from backend.app.main import versioned_display_html
+
+    page = '<head><link href="/display/a.css"><script src="https://x/y.js"></script></head>'
+    out = versioned_display_html(page, '1"2')
+    assert 'href="/display/a.css?v=1&quot;2"' in out and 'src="https://x/y.js"' in out
+    assert 'content="1&quot;2"' in out
+
+
 def test_display_payload(client):
     body = client.get("/api/display").json()
     assert body["success"] is True

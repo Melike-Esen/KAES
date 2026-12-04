@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import html
 import logging
 import os
 import re
@@ -16,7 +17,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect, status
 from fastapi import Query
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 
@@ -39,6 +40,17 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VER
 # Örnek dosyadaki yer tutucu şifre kabul edilmez: herkes bildiği için güvensiz
 PLACEHOLDER_PASSWORDS = frozenset({"", "buraya-guclu-bir-sifre-yazin"})
 ICON_NAME = re.compile(r"[a-z0-9][a-z0-9-]*\.png")
+# Ekran sayfasındaki css/js bağlantıları sürümle damgalanır (?v=1.8.5): güncellemeden sonra TV tarayıcısı
+# eski stil dosyasını yeni sayfayla karıştıramaz (başlık kayması gibi).
+_DISPLAY_ASSET = re.compile(r'((?:href|src)="/(?:display|assets)/[^"?]+\.(?:css|js))"')
+
+
+def versioned_display_html(page: str, version: str) -> str:
+    tag = html.escape(version, quote=True)
+    page = _DISPLAY_ASSET.sub(lambda m: f'{m.group(1)}?v={tag}"', page)
+    return page.replace("</head>", f'  <meta name="app-version" content="{tag}">\n</head>', 1)
+
+
 load_dotenv(ROOT / ".env")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -133,8 +145,9 @@ def create_app(config_dir: Path = ROOT / "config", start_loop: bool = True) -> F
     admin = [Depends(require_admin)]
 
     @app.get("/", include_in_schema=False)
-    async def display_page() -> FileResponse:
-        return FileResponse(FRONTEND / "display" / "index.html")
+    async def display_page() -> HTMLResponse:
+        page = (FRONTEND / "display" / "index.html").read_text(encoding="utf-8")
+        return HTMLResponse(versioned_display_html(page, VERSION))
 
     @app.get("/kilavuz", include_in_schema=False)
     async def guide_page() -> FileResponse:

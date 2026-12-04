@@ -249,6 +249,19 @@
   }
   setInterval(updateStatus, 5000);
 
+  // Program güncellenince (sunucu yeni sürümle açılınca) sayfa kendini yeniler: TV hep yeni tasarımı gösterir
+  function checkVersion() {
+    const meta = document.querySelector('meta[name="app-version"]');
+    if (!meta) return;
+    fetch("/api/health", { cache: "no-store" })
+      .then(function (res) { return res.json(); })
+      .then(function (body) {
+        const version = body && body.data && body.data.version;
+        if (version && version !== meta.content) location.reload();
+      })
+      .catch(function (err) { console.error("Sürüm kontrolü yapılamadı", err); });
+  }
+
   // ---------- WebSocket ----------
   function connect() {
     const proto = location.protocol === "https:" ? "wss://" : "ws://";
@@ -260,6 +273,7 @@
       retryDelay = 1000;
       ping = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000);
       updateStatus();
+      checkVersion();
     };
     ws.onmessage = function (event) {
       try {

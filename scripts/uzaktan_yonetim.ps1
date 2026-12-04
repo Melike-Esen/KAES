@@ -31,6 +31,18 @@ function Env-Yaz([string]$anahtar, [string]$deger) {
     if (-not $bulundu) { $out = @($out) + "$anahtar=$deger" }
     [IO.File]::WriteAllLines($envPath, [string[]]$out, $utf8)
 }
+# Windows "erişime izin verilsin mi?" penceresi iptal edilince python için gizli bir ENGELLE kuralı ekler;
+# engelleme kuralı izin kuralını ezer ve port "kapanır" (özellikle ağ 'Ortak' sayılınca). Bunları kaldırır.
+function Engelleri-Kaldir {
+    $engeller = Get-NetFirewallApplicationFilter -ErrorAction SilentlyContinue |
+        Where-Object { $_.Program -like "*\python*.exe" } | Get-NetFirewallRule -ErrorAction SilentlyContinue |
+        Where-Object { $_.Direction -eq "Inbound" -and $_.Action -eq "Block" }
+    foreach ($k in @($engeller)) {
+        if (-not $k) { continue }
+        Remove-NetFirewallRule -Name $k.Name -ErrorAction SilentlyContinue
+        Write-Host "[OK] Programı engelleyen güvenlik duvarı kuralı kaldırıldı: $($k.DisplayName)" -ForegroundColor Green
+    }
+}
 function Ad-Uygun([string]$ad) { return $ad -cmatch '^[A-Za-z][A-Za-z0-9-]{0,14}$' }
 function Adresler([string]$port, [string]$ad) {
     $liste = @()
@@ -81,6 +93,7 @@ if ($Islem -eq "ac") {
         Get-NetFirewallRule -DisplayName $KURAL_AD -ErrorAction SilentlyContinue | Remove-NetFirewallRule
         New-NetFirewallRule -DisplayName $KURAL_AD -Direction Inbound -Protocol UDP -LocalPort 5355, 137 `
             -RemoteAddress LocalSubnet -Action Allow -Profile Any | Out-Null
+        Engelleri-Kaldir
     }
     $ad = $env:COMPUTERNAME
     if (-not $Deneme -and -not (Ad-Uygun $ad)) {
@@ -134,6 +147,8 @@ if ($Islem -eq "ac") {
     Write-Host "Laptop ile bu bilgisayar AYNI Wi-Fi / modeme bağlı olmalı."
     Write-Host "Windows 'erişime izin verilsin mi' diye sorarsa 'Erişime izin ver' deyin."
     Write-Host "Sabit adres açılmazsa yedek adresi deneyin; o da değiştiyse bu seçeneği tekrar açıp bakın."
+    Write-Host "EN KOLAYI: program klasöründeki 'laptop' klasörünü laptopa kopyalayıp 'LAPTOPA KUR'u çalıştırın." -ForegroundColor Cyan
+    Write-Host "Laptopun masaüstüne 'Fiyat Yönetimi' simgesi gelir; adres değişse bile kasayı kendisi bulur." -ForegroundColor Cyan
     if ($liste) { try { Set-Clipboard -Value $liste[0]; Write-Host "(İlk adres panoya kopyalandı.)" -ForegroundColor DarkGray } catch {} }
 }
 if (-not $Deneme) { Write-Host ""; Read-Host "Kapatmak için Enter'a basın" | Out-Null }

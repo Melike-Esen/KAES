@@ -122,7 +122,7 @@ git checkout main
 git merge --no-ff develop -m "release: vX.Y.Z"
 git tag vX.Y.Z
 git push origin main develop --tags
-:: müşteriye gönder (kurulu programlar en geç 15 dk içinde kendini günceller):
+:: müşteriye gönder (kurulu programlar en geç 5 dk içinde kendini günceller):
 git push origin main:deploy
 :: Release (ilk kurulum zip'i için):
 gh release create vX.Y.Z ..\KuyumcuEkran.zip ..\KuyumcuEkran-Guncelleme-X.Y.Z.zip --title "Sürüm X.Y.Z"

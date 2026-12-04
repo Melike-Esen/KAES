@@ -19,6 +19,7 @@
   const alertTimeEl = document.getElementById("alert-time");
 
   const STALE_MS = 30000;        // sunucudan bu kadar süre mesaj gelmezse kopuk say
+  const WELCOME_AFTER_MS = 45000;  // tek bir başarısız çekimde (30 sn sonra tekrar denenir) ekran gidip gelmesin
   const ALERT_AFTER_MS = 20000;  // kısa kesintilerde uyarı göstermemek için bekleme
 
 
@@ -234,6 +235,7 @@
     closedLogoEl.hidden = !show;
     document.body.classList.toggle("closed-logo-mode", show);
     document.body.classList.toggle("welcome-mode", welcomeNow && !closedLogoOnly);
+    if (!show) requestAnimationFrame(fitAll);  // tablo gizliyken ölçülen yazılar yeniden sığdırılır
   }
 
   function updateStatus() {
@@ -241,11 +243,6 @@
     const connected = socketOpen && fresh;
     // Kapalıyken veri bilerek çekilmez: "bağlantı yok" değil "KAPALI" gösterilir
     const online = connected && (serverOnline || closedNow);
-    // Canlı veri yoksa eski fiyatlar gösterilmez: o an karşılama ekranına geçilir, veri gelince fiyatlar döner
-    if (welcomeNow !== !online) {
-      welcomeNow = !online;
-      applyLogoScreen();
-    }
     statusEl.className = "status " + (!online ? "offline" : closedNow ? "closed" : "online");
     statusEl.querySelector("b").textContent = !online ? "BAĞLANTI YOK" : closedNow ? "KAPALI" : "CANLI";
     fitFooter(); // durum yazısının genişliği değişince alttaki yazıya kalan yer de değişir
@@ -257,6 +254,12 @@
       offlineSince = Date.now();
     }
     const showAlert = offlineSince !== null && Date.now() - offlineSince >= ALERT_AFTER_MS;
+    // Canlı veri bir süre gelmezse eski fiyatlar gösterilmez: karşılama ekranı çıkar, veri gelince fiyatlar döner
+    const welcome = offlineSince !== null && Date.now() - offlineSince >= WELCOME_AFTER_MS;
+    if (welcomeNow !== welcome) {
+      welcomeNow = welcome;
+      applyLogoScreen();
+    }
     alertTimeEl.textContent = formatTime(lastUpdateIso).slice(0, 5);
     alertEl.hidden = !showAlert;
     document.body.classList.toggle("is-offline", showAlert);

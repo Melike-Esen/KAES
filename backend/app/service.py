@@ -21,6 +21,7 @@ import httpx
 from fastapi import WebSocket
 
 from .config_store import ConfigError, ConfigStore
+from .daily_change import DailyBase, change_percent, load_base, next_base, save_base
 from .fetcher import FetchError, HttpFetcher, LiveFetcher, MockFetcher, SocketFetcher
 from .history import PriceHistory
 from .pricing import build_display_rows
@@ -60,6 +61,7 @@ class PriceState:
     retries: int = 0
     live_has: Optional[Quote] = None          # sürekli bağlantıdan gelen son has alış/satış
     live_has_at: Optional[datetime] = None
+    daily_base: Optional[DailyBase] = None    # günün 08:00 has fiyatı: ekrandaki % değişimin bazı
 
 
 class Hub:
@@ -149,6 +151,7 @@ class PriceService:
             # Kısmi gelse bile bilinen diğer kodlar korunur
             quotes = {**self.state.quotes, **fresh}
             self.state = replace(self.state, quotes=quotes, online=True, last_fetch=now, last_error=None)
+            self._touch_daily_base()
             self._apply_threshold(force=force_publish)
             if not self.is_mock():  # sahte veriyi önbelleğe ve geçmişe yazma
                 self._save_cache(quotes, now)
@@ -224,6 +227,7 @@ class PriceService:
     def load_cache(self) -> None:
         if self.is_mock():
             return
+        self.state = replace(self.state, daily_base=load_base(self.store.daily_base_path))
         try:
             quotes, saved_at = self.store.load_last_quotes()
         except ConfigError as exc:
@@ -296,12 +300,33 @@ class PriceService:
             "mock": self.is_mock(),
             # Sol üstteki küçük has alış/satış: eşikten bağımsız, her çekimdeki canlı değer
             "has_live": self._has_live(),
+            # Ürün ile fiyat arasındaki "▲ %0,85": has fiyatının bu sabah 08:00'den beri değişimi (anlık)
+            "daily_change": self._daily_change(),
         }
 
     async def on_live_has(self, quote: Quote) -> None:
         """Sürekli bağlantıdan yeni has alış/satış: saklanır ve ekranlara hemen gönderilir."""
         self.state = replace(self.state, live_has=quote, live_has_at=self._now())
-        await self.hub.broadcast({"type": "has_live", "alis": quote.alis, "satis": quote.satis})
+        self._touch_daily_base()
+        await self.hub.broadcast({"type": "has_live", "alis": quote.alis, "satis": quote.satis,
+                                  "daily_change": self._daily_change()})
+
+    def _live_has_satis(self) -> Optional[float]:
+        has = self._has_live()
+        return has["satis"] if has else None
+
+    def _touch_daily_base(self) -> None:
+        """Yeni gün dönemi (08:00) başladıysa o anki has fiyatını baz yapar ve kaydeder."""
+        base = next_base(self.state.daily_base, self._now(), self._live_has_satis())
+        if base == self.state.daily_base or base is None:
+            return
+        self.state = replace(self.state, daily_base=base)
+        log.info("Günlük baz has fiyatı: %s (%s)", base.price, base.day)
+        if not self.is_mock():
+            save_base(self.store.daily_base_path, base)
+
+    def _daily_change(self) -> Optional[float]:
+        return change_percent(self.state.daily_base, self._live_has_satis())
 
     def _has_live(self) -> Optional[dict[str, Optional[float]]]:
         s = self.state

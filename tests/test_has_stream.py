@@ -94,7 +94,7 @@ def test_service_pushes_live_has_and_prefers_newer_value(tmp_path, monkeypatch):
     run(service.tick())                                     # normal çekim: 5970 / 6000
     clock.advance(seconds=30)
     run(service.on_live_has(Quote(code="ALTIN", alis=6100.5, satis=6125.25)))
-    assert sent[-1] == {"type": "has_live", "alis": 6100.5, "satis": 6125.25}
+    assert {k: sent[-1][k] for k in ("type", "alis", "satis")} == {"type": "has_live", "alis": 6100.5, "satis": 6125.25}
     assert service.display_payload()["has_live"] == {"alis": 6100.5, "satis": 6125.25}
     clock.advance(minutes=5)                                # sonra gelen normal çekim daha yeni
     source.has = 6200

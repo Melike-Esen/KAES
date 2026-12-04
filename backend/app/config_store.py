@@ -25,6 +25,7 @@ class ConfigStore:
         self.settings_path = self._dir / "settings.json"
         self.cache_path = self._dir / "last_prices.json"
         self.history_path = self._dir / "fiyat_gecmisi.json"
+        self.daily_base_path = self._dir / "gunluk_baz.json"  # sabah 08:00 has fiyatı (günlük % için)
 
     def load_settings(self) -> Settings:
         if not self.settings_path.exists():

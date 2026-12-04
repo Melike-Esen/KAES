@@ -200,7 +200,7 @@ class Settings(BaseModel):
     auto_update: bool = True
     update_repo: str = Field(default="Melike-Esen/KAES", pattern=r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     update_branch: str = Field(default="deploy", pattern=r"^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$")
-    update_check_minutes: float = Field(default=15, ge=5, le=1440)
+    update_check_minutes: float = Field(default=5, ge=5, le=1440)
 
 
 class Quote(BaseModel):

@@ -569,10 +569,45 @@ body.closed-logo-mode .alert { display: none !important; }
 }
 .closed-logo-open:empty { display: none; }
 /* Canlı veri yokken: aynı logo ekranı, açılış saati yerine "Hoş geldiniz"; "bağlantı yok" yazısı müşteriye gösterilmez */
-.closed-logo-welcome { display: none; margin-top: 3vh; font-size: 4.6vh; font-weight: 700; letter-spacing: 0.3vh; color: #8a6420; }
-body.welcome-mode .closed-logo-welcome { display: block; }
+.welcome { display: none; flex-direction: column; align-items: center; margin-top: 3.5vh; white-space: nowrap; }
+body.welcome-mode .welcome { display: flex; animation: welcome-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+body.welcome-mode .closed-logo {
+  background: radial-gradient(ellipse 60% 45% at 50% 42%, rgba(232, 199, 122, 0.22), transparent 70%);
+}
+body.welcome-mode .closed-logo-name,
+body.welcome-mode .closed-logo-sub { display: none; }  /* marka üst bantta zaten var */
+body.welcome-mode .closed-logo img { height: 16vh; animation: welcome-glow 6s ease-in-out infinite; }
+.welcome-ornament { display: flex; align-items: center; gap: 1.6vh; }
+.welcome-ornament span { width: 14vh; height: 1px; background: linear-gradient(90deg, transparent, #c9a04e); }
+.welcome-ornament span:last-child { background: linear-gradient(270deg, transparent, #c9a04e); }
+.welcome-ornament i { width: 1.1vh; height: 1.1vh; transform: rotate(45deg); background: #c9a04e; box-shadow: 0 0 1vh rgba(201, 160, 78, 0.5); }
+.welcome-title {
+  margin-top: 1.4vh;
+  padding: 0 2vh 1.2vh;            /* ş'nin kuyruğu kesilmesin */
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 8.6vh;
+  line-height: 1.1;
+  letter-spacing: 0.1vh;
+  background: linear-gradient(100deg, #8a6420 0%, #c9a04e 30%, #f3dc9a 45%, #c9a04e 60%, #8a6420 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: welcome-sheen 7s ease-in-out infinite;
+}
+.welcome-sub { margin-top: 2.2vh; font-size: 1.45vh; font-weight: 600; letter-spacing: 0.55vh; padding-left: 0.55vh; color: rgba(20, 32, 58, 0.55); }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(2vh); } to { opacity: 1; transform: none; } }
+@keyframes welcome-sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes welcome-glow {
+  0%, 100% { filter: drop-shadow(0 1vh 1.6vh rgba(20, 32, 58, 0.25)); }
+  50% { filter: drop-shadow(0 1vh 1.6vh rgba(20, 32, 58, 0.25)) drop-shadow(0 0 3vh rgba(232, 199, 122, 0.55)); }
+}
 body.welcome-mode .closed-logo-open { display: none; }
 body.welcome-mode .status { visibility: hidden; }
+body.welcome-mode .has-live,
+body.welcome-mode .hero .photo { visibility: hidden; }  /* karşılama ekranında tuğralı altın ve has A/S görünmez */
 
 /* Sol üst: dükkân sahibi için has alış/satış — şeffaf, küçük, göze batmaz */
 .has-live {

@@ -1,3 +1,8 @@
+Sürüm 1.8.7
+ - TV: yeni, daha şık "Hoş Geldiniz" ekranı (altın süslemeli yazı); bu ekranda tuğralı altın ve A/S görünmez.
+ - TV: karşılama ekranı ancak canlı fiyat ~45 sn alınamazsa çıkar; kısa kesintilerde ekran gidip gelmez.
+ - Program yeni sürüm olup olmadığına artık 5 dakikada bir bakar (önce 15 dk).
+
 Sürüm 1.8.6
  - TV: canlı fiyat alınamadığı anda fiyatlar yerine "Kamil Esen Kuyumculuk - Hoş geldiniz" ekranı çıkar;
    bağlantı gelince fiyatlar kendiliğinden geri gelir.

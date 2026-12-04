@@ -20,7 +20,7 @@ TOP_FOLDER = "KuyumcuEkran"  # ZIP açılınca çıkacak klasör adı
 
 EXCLUDED_DIRS = {".venv", "logs", "yedekler", "docs", "tests", ".vscode", ".pytest_cache", "__pycache__", ".git"}
 EXCLUDED_FILES = {".env", ".coverage", "pytest.ini", ".gitignore"}
-EXCLUDED_PATTERNS = ("config/last_prices.json", "config/ekran.json", "config/fiyat_gecmisi.json",
+EXCLUDED_PATTERNS = ("config/last_prices.json", "config/ekran.json", "config/fiyat_gecmisi.json", "config/gunluk_baz.json",
                      "config/.*.tmp", "*.pyc")
 # Güncelleme paketinde ayrıca olmayanlar: müşterinin kendi ayarları
 UPDATE_EXCLUDED = {"config/products.json", "config/settings.json"}

@@ -83,6 +83,21 @@
     hasSatisEl.textContent = fmt(has.satis);
   }
 
+  /** Başlıktaki "HAS ▲ %0,85": has altının bu sabah 08:00'den beri değişimi; has her değiştiğinde yenilenir. */
+  const dayChangeEl = document.getElementById("day-change");
+  const dayChangeValueEl = document.getElementById("day-change-value");
+  const dayChangeArrowEl = document.getElementById("day-change-arrow");
+  const percentFormat = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function showDayChange(value) {
+    const known = typeof value === "number" && isFinite(value);
+    dayChangeEl.hidden = !known;
+    if (!known) return;
+    const dir = value > 0 ? "up" : value < 0 ? "down" : "flat";
+    dayChangeEl.className = "day-change " + dir;
+    dayChangeArrowEl.textContent = dir === "up" ? "▲" : dir === "down" ? "▼" : "";
+    dayChangeValueEl.textContent = "%" + percentFormat.format(Math.abs(value));
+  }
+
   function priceText(row) {
     return row.price === null || row.price === undefined ? "—" : numberFormat.format(row.price);
   }
@@ -196,6 +211,7 @@
       "  ·  " + (payload.source || "Haremaltın"));
     mockEl.hidden = !payload.mock;
     showHasLive(payload.has_live);
+    showDayChange(payload.daily_change);
     serverOnline = Boolean(payload.online);
     showClosed(Boolean(payload.closed), payload.closed_display, payload.next_open);
     updateStatus();
@@ -294,7 +310,7 @@
       try {
         const msg = JSON.parse(event.data);
         if (msg.type === "prices") render(msg);
-        else if (msg.type === "has_live") showHasLive(msg);   // sürekli bağlantıdan anlık has A/S
+        else if (msg.type === "has_live") { showHasLive(msg); showDayChange(msg.daily_change); }   // sürekli bağlantıdan anlık has A/S
       } catch (err) {
         console.error("Geçersiz mesaj", err);
       }

@@ -7,6 +7,7 @@ config/.*.tmp
 config/last_prices.json
 logs/
 config/fiyat_gecmisi.json
+config/gunluk_baz.json
 config/ekran.json
 yedekler/
 .coverage

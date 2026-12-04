@@ -7,7 +7,7 @@ param([Parameter(Mandatory = $true)][string]$Kaynak, [string]$Hedef, [switch]$Se
 
 $ErrorActionPreference = "Stop"
 # Kullanıcı verisi: güncellemede asla üzerine yazılmaz
-$KORUNAN_DOSYALAR = @(".env", "products.json", "settings.json", "ekran.json", "last_prices.json", "fiyat_gecmisi.json")
+$KORUNAN_DOSYALAR = @(".env", "products.json", "settings.json", "ekran.json", "last_prices.json", "fiyat_gecmisi.json", "gunluk_baz.json")
 $KORUNAN_KLASORLER = @(".venv", "logs", "yedekler", "__pycache__")
 
 function Yaz([string]$m, [string]$renk = "Gray") { Write-Host $m -ForegroundColor $renk }

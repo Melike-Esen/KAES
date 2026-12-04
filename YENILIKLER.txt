@@ -1,3 +1,7 @@
+Sürüm 1.8.9
+ - TV: başlıkta ÜRÜN ile SATIŞ FİYATI arasında "HAS · BUGÜN ▲ %0,85": has altının sabah 08:00
+   fiyatına göre anlık yüzde değişimi (artışta yeşil, düşüşte kırmızı). Her sabah 08:00'de yenilenir.
+
 Sürüm 1.8.8
  - TV: ürün adlarının yanındaki yeşil ▲ / kırmızı ▼ oklar kaldırıldı.
 

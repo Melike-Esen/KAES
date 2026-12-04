@@ -1,3 +1,6 @@
+Sürüm 1.8.8
+ - TV: ürün adlarının yanındaki yeşil ▲ / kırmızı ▼ oklar kaldırıldı.
+
 Sürüm 1.8.7
  - TV: yeni, daha şık "Hoş Geldiniz" ekranı (altın süslemeli yazı); bu ekranda tuğralı altın ve A/S görünmez.
  - TV: karşılama ekranı ancak canlı fiyat ~45 sn alınamazsa çıkar; kısa kesintilerde ekran gidip gelmez.
